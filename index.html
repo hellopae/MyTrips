@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Trirong:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 /* ============ tokens : light (default) ============ */
 :root{
@@ -242,6 +243,79 @@ footer p{margin:.2rem 0}
   .card{transition:transform .18s ease,box-shadow .18s ease}
   .card:hover{transform:translateY(-2px)}
 }
+
+/* ============ hotel picker ============ */
+.mapbox{
+  height:min(62vh,480px);border:1px solid var(--line);border-radius:10px;
+  box-shadow:var(--shadow);overflow:hidden;background:var(--surface-2);position:relative;z-index:0;
+}
+.mapbox .leaflet-container{height:100%;width:100%;font-family:inherit;background:var(--surface-2)}
+.mapbox .leaflet-popup-content{font-family:inherit;font-size:.9rem;margin:.6rem .8rem;line-height:1.5}
+.mapbox .leaflet-popup-content b{font-size:.98rem}
+.mapbox .leaflet-popup-content .price{font-size:.84rem}
+.pin{
+  display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;font-weight:600;color:#FFF9F0;background:var(--red);
+  width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #FFF9F0;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.pin-spot{background:var(--sea);width:1.15rem;height:1.15rem;border-width:2px}
+.maplegend{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin:.7rem 0 0;font-size:.84rem;color:var(--ink-3)}
+.mlg{display:inline-flex;align-items:center;gap:.45rem}
+.mlg-hotel::before,.mlg-spot::before{content:"";width:.72rem;height:.72rem;border-radius:50%;flex:0 0 auto}
+.mlg-hotel::before{background:var(--red)}
+.mlg-spot::before{background:var(--sea)}
+.mapbtns{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
+.mapbtn{
+  font:inherit;font-size:.82rem;padding:.35rem .8rem;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+}
+.mapbtn:hover{border-color:var(--sea);color:var(--sea)}
+.mapbtn.is-on{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.pick-2{border-color:var(--sea)}
+.pick-2 .pick-flag{background:var(--sea)}
+
+.hotel-gallery{display:flex;flex-direction:column}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.thumb{
+  padding:0;border:0;background:var(--surface-2);cursor:pointer;display:block;
+  aspect-ratio:4/3;overflow:hidden;position:relative;opacity:.62;transition:opacity .15s;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb:hover{opacity:1}
+.thumb.is-on{opacity:1}
+.thumb.is-on::after{content:"";position:absolute;inset:0;border:3px solid var(--red)}
+
+.hhead{display:flex;align-items:center;gap:.55rem}
+.hhead h3{font-size:1.16rem}
+.hnum{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:1.55rem;height:1.55rem;border-radius:50%;background:var(--red);color:#FFF9F0;
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;
+}
+.loc{
+  background:var(--surface-2);border-radius:8px;padding:.6rem .8rem .65rem;
+  display:flex;flex-direction:column;gap:.35rem;
+}
+.loc>b{
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;
+}
+.dist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.22rem;font-size:.87rem}
+.dist li{display:flex;justify-content:space-between;gap:.8rem;color:var(--ink-2)}
+.dist .price{font-size:.84rem;white-space:nowrap}
+.pro,.con{margin:0;font-size:.88rem;line-height:1.6;color:var(--ink-2)}
+.pro b,.con b{
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.12rem .42rem;border-radius:4px;margin-right:.35rem;font-weight:600;
+}
+.pro b{background:var(--sea-soft);color:var(--sea)}
+.con b{background:var(--ochre-soft);color:var(--ochre)}
+tr.hl-row td{background:var(--red-soft)}
+@media (max-width:520px){
+  .dist li{flex-direction:column;gap:.05rem}
+  .dist .price{align-self:flex-start}
+}
 </style>
 </head>
 <body>
@@ -319,87 +393,417 @@ footer p{margin:.2rem 0}
 <section id="hotel">
   <div class="sec-head">
     <p class="eyebrow">ที่พัก</p>
-    <h2>ห้องคืนละ 1,000–2,000 ช่วงปีใหม่</h2>
-    <p>บอกตรงๆ ก่อนว่า งบนี้ช่วงปีใหม่จะได้ <strong>โรงแรมกลางเมือง ไม่ใช่ติดหาด</strong> — แต่ทริปนี้เราไม่ได้เดินเล่นชายหาดอยู่แล้ว โรงแรมกลางเมืองที่จอดรถได้ถึงหน้าล็อบบี้ มีลิฟต์ และขับไปไหนก็ใกล้ ตอบโจทย์กว่าเยอะ</p>
+    <h2>11 โรงแรม ห้องคืนละ 1,000–2,000 ช่วงปีใหม่</h2>
+    <p>บอกตรงๆ ก่อนว่า งบนี้ช่วงปีใหม่จะได้ <strong>โรงแรมกลางเมือง ไม่ใช่ติดหาด</strong> — แต่ทริปนี้เราไม่ได้เดินเล่นชายหาดอยู่แล้ว โรงแรมที่จอดรถได้ถึงหน้าล็อบบี้ มีลิฟต์ และขับไปร้านอาหารใกล้ ตอบโจทย์กว่าเยอะ ทุกโรงแรมด้านล่างมีรูปจริงและระยะขับรถจริงให้ดูก่อนตัดสินใจ</p>
   </div>
+
+  <!-- ---- map ---- -->
+  <h3 class="sub-head">แต่ละโรงแรมอยู่ตรงไหน</h3>
+  <p class="dim" style="margin:-.4rem 0 .9rem">กดหมุดสีแดงเพื่อดูชื่อโรงแรม · หมุดสีเขียวคือจุดที่เราจะไปกินข้าวและเที่ยว · เลื่อนนิ้วบนแผนที่เพื่อซูมได้</p>
+  <div class="mapbtns"><button type="button" id="map-town" class="mapbtn is-on">ซูมเฉพาะหัวหิน (1–10)</button><button type="button" id="map-all" class="mapbtn">ดูทั้งหมดรวมชะอำ (1–11)</button></div>
+  <div id="hotelmap" class="mapbox" role="img" aria-label="แผนที่แสดงตำแหน่งโรงแรมทั้ง 11 แห่งในหัวหินและชะอำ"></div>
+  <div class="maplegend">
+    <span class="mlg mlg-hotel">โรงแรม (ตัวเลขตรงกับการ์ดด้านล่าง)</span>
+    <span class="mlg mlg-spot">จุดหมายในแผนเที่ยว</span>
+    <span class="mlg mlg-note">ถ้าแผนที่ไม่ขึ้น กดปุ่ม “เปิดใน Google Maps” ในการ์ดแต่ละโรงแรมได้เลย</span>
+  </div>
+
+  <div class="note">
+    <strong>อ่านแผนที่แบบสั้นๆ</strong> — หัวหินวางตัวเป็นแนวยาวเหนือ–ใต้ตามถนนเพชรเกษม ใจกลางเมือง (สถานีรถไฟ ตลาดโต้รุ่ง ตลาดฉัตรไชย) อยู่ตรงกลาง · ตลาดซิเคด้ากับเขาตะเกียบอยู่ทางใต้ · โรงพยาบาลหัวหินกับซอย 8–10 อยู่ทางเหนือ · ชะอำอยู่เหนือสุด ห่างออกไปอีก 20 กม.<br><br>
+    <strong>ทำไมระยะสำคัญกับทริปนี้</strong> — เพราะเราจะขับออกไปกินข้าววันละ 2 มื้อ ตลอด 4 คืน = ขับ 16 เที่ยว โรงแรมที่ห่างเมือง 6 นาที กับ 2 นาที ต่างกันเกือบ 1 ชั่วโมงตลอดทริป และช่วงปีใหม่ถนนเพชรเกษมช่วงเย็นรถติดกว่าปกติ
+  </div>
+
+  <!-- ---- zone A ---- -->
+  <h3 class="sub-head">โซนกลางเมือง — ขับถึงร้านอาหาร 1–4 นาที</h3>
+  <p class="dim" style="margin:-.4rem 0 1rem">โซนนี้เหมาะกับทริปเรามากที่สุด เพราะขับสั้น จอดง่าย และถ้าแม่เหนื่อยกลางทางก็กลับห้องได้เร็ว</p>
 
   <div class="grid g2">
 
     <article class="card pick">
-      <div class="pick-flag">ตัวเลือกที่แนะนำ</div>
-      <div class="card-img"><img src="images/pool.jpg" alt="สระว่ายน้ำกลางสวนของโรงแรมในหัวหิน"></div>
+      <div class="pick-flag">แนะนำอันดับ 1</div>
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-citybeach" src="images/hotels/citybeach-1.jpg" alt="อาคาร City Beach Resort หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-citybeach" data-src="images/hotels/citybeach-1.jpg"><img src="images/hotels/citybeach-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-2.jpg"><img src="images/hotels/citybeach-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-3.jpg"><img src="images/hotels/citybeach-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
       <div class="card-body">
-        <h3>Ayrest Hua Hin Hotel</h3>
-        <p>โรงแรมไทยโมเดิร์นกลางเมือง สระใหญ่ มีร้านอาหารในโรงแรม ลิฟต์ครบ ที่จอดรถอยู่ในตัวอาคาร ขับออกไปกินข้าวที่ไหนก็ใกล้หมด ลงตัวที่สุดในงบนี้</p>
+        <div class="hhead"><span class="hnum">1</span><h3>City Beach Resort</h3></div>
+        <p>ตึกใหญ่กลางเมือง เชื่อมตรงกับศูนย์การค้า Market Village เดินในห้างติดแอร์ได้เลยโดยไม่ต้องออกแดด มีลิฟต์ทุกชั้น ที่จอดรถฟรีในตัวอาคาร และอยู่ห่างตลาดโต้รุ่งแค่ 1 กม. — ในบรรดา 11 ที่นี่คือที่ที่ขับออกไปกินข้าวสั้นที่สุด</p>
         <ul class="facts">
-          <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
-          <li><b>ปีใหม่</b><span class="price">~1,800–2,500 บาท/คืน</span></li>
-          <li><b>จุดเด่น</b><span>ทำเลกลางเมือง ขับไปร้านอาหารได้ทุกทิศ</span></li>
+          <li><b>ราคาปกติ</b><span class="price">1,200–1,800 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,200–3,200 บาท/คืน</span></li>
         </ul>
-        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ayrest%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://www.booking.com/hotel/th/ayrest.html" target="_blank" rel="noopener">เช็คราคา</a></div>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">0.8 กม. · 1 นาที</span></li>
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">1.1 กม. · 2 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">2.0 กม. · 2 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">4.1 กม. · 4 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ติดห้าง มีลิฟต์ จอดรถฟรีในตึก ขับไปไหนก็สั้นที่สุด มีสระ</p>
+        <p class="con"><b>ต้องยอม</b> ห้องเป็นสไตล์เก่า ตกแต่งไม่ทันสมัยเท่าที่อื่น และเป็นโรงแรมยอดนิยม ปีใหม่ราคาอาจทะลุงบ</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=City%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.booking.com/hotel/th/city-beach-resort.html" target="_blank" rel="noopener">เช็คราคา</a></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-img"><img src="images/beach2.jpg" alt="โรงแรมและสระว่ายน้ำใกล้ชายหาดหัวหิน"></div>
+    <article class="card pick pick-2">
+      <div class="pick-flag">คุ้มที่สุด</div>
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-kianghaad" src="images/hotels/kianghaad-1.jpg" alt="สระว่ายน้ำกลางอาคารของเคียงหาด บีช หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-kianghaad" data-src="images/hotels/kianghaad-1.jpg"><img src="images/hotels/kianghaad-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-kianghaad" data-src="images/hotels/kianghaad-2.jpg"><img src="images/hotels/kianghaad-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-kianghaad" data-src="images/hotels/kianghaad-3.jpg"><img src="images/hotels/kianghaad-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
       <div class="card-body">
-        <span class="tag tag-sea">ถูกที่สุด</span>
-        <h3>เคียงหาด บีช หัวหิน</h3>
-        <p>ราคาปกติเริ่มแค่หลักหกร้อย มี 2 สระ ห้องมีระเบียง อยู่กลางเมือง เป็นตัวเลือกที่มีโอกาสอยู่ในงบมากที่สุดแม้ในช่วงปีใหม่ ห้องเก่ากว่าที่อื่นแต่สะอาดใช้ได้</p>
+        <div class="hhead"><span class="hnum">2</span><h3>เคียงหาด บีช หัวหิน</h3></div>
+        <p>ราคาปกติเริ่มแค่หลักหกร้อย แต่อยู่ห่างหาดหัวหินแค่ 400 เมตร — ใกล้ทะเลที่สุดในลิสต์นี้ทั้งที่ราคาถูกที่สุด มี 2 สระอยู่กลางอาคารแบบคอร์ตยาร์ด ห้องมีระเบียง เป็นตัวเลือกที่มีโอกาสอยู่ในงบมากที่สุดแม้ช่วงปีใหม่</p>
         <ul class="facts">
           <li><b>ราคาปกติ</b><span class="price">~600 บาท/คืน</span></li>
           <li><b>ปีใหม่</b><span class="price">~1,200–1,800 บาท/คืน</span></li>
-          <li><b>จุดเด่น</b><span>เหลืองบไปลงกับค่าอาหารได้เต็มที่</span></li>
         </ul>
-        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kiang%20Haad%20Beach%20Hua%20Hin" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://kianghaadbeach.com/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Kiang%20Haad%20Beach%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>หาดหัวหิน</span><span class="price">0.4 กม. · 1 นาที</span></li>
+            <li><span>บลูพอร์ต</span><span class="price">1.9 กม. · 2 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">2.5 กม. · 3 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">2.5 กม. · 3 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ถูกที่สุดและใกล้ทะเลที่สุด เหลืองบไปลงกับค่าอาหารได้เต็มที่ 2 สระ</p>
+        <p class="con"><b>ต้องยอม</b> ห้องเก่ากว่าที่อื่นในลิสต์ (สะอาดแต่ไม่ใหม่) ตอนจองต้องขอห้องชั้นล่างหรือใกล้ลิฟต์</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kiang%20Haad%20Beach%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://kianghaadbeach.com/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Kiang%20Haad%20Beach%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-img"><img src="images/night.jpg" alt="วิวทะเลหัวหินยามเช้า"></div>
-      <div class="card-body">
-        <h3>Whale Hua Hin</h3>
-        <p>ห้องใหม่ ดีไซน์ทันสมัย มีสระดาดฟ้า ตั้งอยู่ก่อนถึงตัวเมือง ทำให้รถไม่ติดและจอดรถง่ายมากช่วงปีใหม่ แต่ต้องขับเข้าเมืองทุกครั้งที่จะไปกินข้าว</p>
-        <ul class="facts">
-          <li><b>ราคาปกติ</b><span class="price">~1,100 บาท/คืน</span></li>
-          <li><b>ปีใหม่</b><span class="price">~2,000–2,800 บาท/คืน</span></li>
-          <li><b>จุดเด่น</b><span>ห้องใหม่ที่สุดในกลุ่มนี้ จอดรถสบาย</span></li>
-        </ul>
-        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Whale%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://www.booking.com/searchresults.html?ss=Whale%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-seamira" src="images/hotels/seamira-1.jpg" alt="อาคารและสระว่ายน้ำของ Seamira House หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-seamira" data-src="images/hotels/seamira-1.jpg"><img src="images/hotels/seamira-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-2.jpg"><img src="images/hotels/seamira-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-3.jpg"><img src="images/hotels/seamira-3.jpg" alt="" loading="lazy"></button>
+        </div>
       </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="images/beachchairs.jpg" alt="ร่มและเบาะนั่งบนหาดทราย"></div>
       <div class="card-body">
-        <span class="tag tag-ochre">ถ้าอยากติดหาดจริงๆ</span>
-        <h3>Centara Life Cha-Am Beach Resort</h3>
-        <p>อันเดียวในงบนี้ที่ติดหาดจริง สระใหญ่ ห้องกว้าง เดินจากห้องถึงทรายได้เลย ข้อแลกเปลี่ยนคืออยู่ชะอำ ห่างเมืองหัวหินราว 25 กม. ต้องขับ 30 นาทีทุกครั้งที่จะเข้าหัวหิน (ชื่อเดิมคือ Centra by Centara ปรับปรุงและเปลี่ยนชื่อแล้ว)</p>
+        <div class="hhead"><span class="hnum">3</span><h3>Seamira House</h3></div>
+        <p>อาคารสไตล์อพาร์ตเมนต์ใหม่ ดีไซน์ทันสมัยที่สุดในโซนกลางเมือง ห้องเป็นแบบสตูดิโอมีครัวเล็ก มีสระและฟิตเนส และอยู่ห่างสถานีรถไฟแค่ 900 เมตร ใกล้ใจกลางเมืองเป็นอันดับสองรองจาก City Beach</p>
         <ul class="facts">
           <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
-          <li><b>ปีใหม่</b><span class="price">~2,000–3,000 บาท/คืน</span></li>
-          <li><b>จุดเด่น</b><span>ออกจากห้องก็ถึงทะเล ไม่ต้องเดินไกล</span></li>
+          <li><b>ปีใหม่</b><span class="price">~1,800–2,600 บาท/คืน</span></li>
         </ul>
-        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Centara%20Life%20Cha-Am%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://www.centarahotelsresorts.com/centara-life/cch" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Centara%20Life%20Cha-Am%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">0.9 กม. · 2 นาที</span></li>
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">1.7 กม. · 4 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">1.9 กม. · 3 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">4.1 กม. · 5 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ห้องใหม่และสะอาด มีครัวเล็ก ต้มน้ำอุ่นชงกาแฟให้พ่อแม่ในห้องได้ ใกล้เมืองมาก</p>
+        <p class="con"><b>ต้องยอม</b> เป็นอพาร์ตเมนต์ ไม่มีบริการแบบโรงแรมเต็มรูปแบบ อาหารเช้าน้อยหรือไม่มี ต้องถามเรื่องลิฟต์ก่อนจอง</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.booking.com/searchresults.html?ss=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-maleesa" src="images/hotels/maleesa-1.jpg" alt="สวนดาดฟ้าของ Maleesa Place หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-maleesa" data-src="images/hotels/maleesa-1.jpg"><img src="images/hotels/maleesa-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-maleesa" data-src="images/hotels/maleesa-2.jpg"><img src="images/hotels/maleesa-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-maleesa" data-src="images/hotels/maleesa-3.jpg"><img src="images/hotels/maleesa-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">4</span><h3>Maleesa Place</h3></div>
+        <p>ราคาถูกรองจากเคียงหาด แต่ห้องใหม่กว่าเยอะ เป็นตึกสไตล์คอนโด ห้องมินิมอลสีขาวสะอาดตา มีครัวเล็ก มีสระ ฟิตเนส และสวนดาดฟ้าให้นั่งรับลมตอนเย็นได้โดยไม่ต้องออกไปไหน</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~700 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~1,400–2,000 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>บลูพอร์ต</span><span class="price">1.5 กม. · 4 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">1.8 กม. · 4 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">2.0 กม. · 4 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">4.1 กม. · 6 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ถูกแต่ห้องใหม่ มีครัว มีสวนดาดฟ้า น่าจะอยู่ในงบสบายๆ แม้ช่วงปีใหม่</p>
+        <p class="con"><b>ต้องยอม</b> ห้องมินิมอลมาก ไม่มีร้านอาหารในตึก ต้องขับออกไปทุกมื้อ</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Maleesa%20Place%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.maleesaplace.com/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Maleesa%20Place%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-seacret" src="images/hotels/seacret-1.jpg" alt="สระว่ายน้ำและเดครับแดดของ The Sea Cret หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-seacret" data-src="images/hotels/seacret-1.jpg"><img src="images/hotels/seacret-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seacret" data-src="images/hotels/seacret-2.jpg"><img src="images/hotels/seacret-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seacret" data-src="images/hotels/seacret-3.jpg"><img src="images/hotels/seacret-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">5</span><h3>The Sea Cret Hua Hin</h3></div>
+        <p>สวยที่สุดในลิสต์นี้ สระว่ายน้ำโค้งยาวกลางโรงแรม ต้นไม้เยอะ ถ่ายรูปขึ้นมาก อยู่ใกล้บลูพอร์ตแค่ 2 นาที เหมาะถ้าอยากได้โรงแรมที่นั่งอยู่เฉยๆ ในโรงแรมก็มีความสุขแล้ว</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,400 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,600–3,600 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>บลูพอร์ต</span><span class="price">1.3 กม. · 2 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">2.0 กม. · 2 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">3.5 กม. · 4 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">3.7 กม. · 4 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ดีไซน์สวยที่สุด สระใหญ่ ใกล้ทั้งบลูพอร์ตและซิเคด้า อยู่ตรงกลางระหว่างเมืองกับเขาตะเกียบ</p>
+        <p class="con"><b>ต้องยอม</b> แพงที่สุดในโซนกลางเมือง ปีใหม่มีโอกาสสูงที่จะเกินงบ 2,000</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Sea%20Cret%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.booking.com/searchresults.html?ss=The%20Sea%20Cret%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
       </div>
     </article>
 
   </div>
 
-  <h3 class="sub-head">ตัวเลือกสำรอง เผื่อที่แนะนำเต็ม</h3>
+  <!-- ---- zone B ---- -->
+  <h3 class="sub-head">โซนใต้เมือง เขาตะเกียบ–ซิเคด้า</h3>
+  <p class="dim" style="margin:-.4rem 0 1rem">เหมาะถ้าอยากเดินตลาดซิเคด้ากับแทมมารีนหลายคืน เพราะจอดรถแล้วถึงเลย แต่ขับเข้าเมืองไกลขึ้น</p>
+
+  <div class="grid g2">
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-norndee" src="images/hotels/norndee-1.jpg" alt="อาคารสีขาวและสระว่ายน้ำของ Norndee Hotel หัวหิน" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-norndee" data-src="images/hotels/norndee-1.jpg"><img src="images/hotels/norndee-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-norndee" data-src="images/hotels/norndee-2.jpg"><img src="images/hotels/norndee-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-norndee" data-src="images/hotels/norndee-3.jpg"><img src="images/hotels/norndee-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">6</span><h3>Norndee Hotel</h3></div>
+        <p>โรงแรมเล็กดีไซน์ดี อยู่ห่างตลาดซิเคด้าแค่ 600 เมตร ขับไม่ถึงนาที ถ้าอยากไปเดินตลาดซิเคด้ากับแทมมารีนหลายรอบ ที่นี่สะดวกที่สุด มีสระเล็กๆ ให้นั่งเล่นตอนเช้า</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~1,800–2,600 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ตลาดซิเคด้า</span><span class="price">0.6 กม. · 1 นาที</span></li>
+            <li><span>บลูพอร์ต</span><span class="price">2.2 กม. · 3 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">4.3 กม. · 5 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">4.5 กม. · 5 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ใกล้ซิเคด้าที่สุด ห้องออกแบบสวย ตึกใหม่ จอดรถหน้าโรงแรม</p>
+        <p class="con"><b>ต้องยอม</b> เป็นโรงแรมเล็กมาก (ราว 8 ห้อง) เต็มเร็ว และ<strong>ต้องโทรถามเรื่องลิฟต์ก่อนจอง</strong> เพราะเป็นตึกเตี้ยหลายชั้น</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Norndee%20Hotel%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.booking.com/hotel/th/norndee.html" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-seapine" src="images/hotels/seapine-1.jpg" alt="หาดสวนสนและดงต้นสนหน้ารีสอร์ตซีไพน์" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-seapine" data-src="images/hotels/seapine-1.jpg"><img src="images/hotels/seapine-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seapine" data-src="images/hotels/seapine-2.jpg"><img src="images/hotels/seapine-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-seapine" data-src="images/hotels/seapine-3.jpg"><img src="images/hotels/seapine-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">7</span><h3>Seapine Beach Golf &amp; Resort</h3></div>
+        <p>ติดหาดสวนสนจริงๆ ดงต้นสนร่มรื่น เงียบมาก เป็นรีสอร์ตกว้างมีสนามกอล์ฟในตัว ถ้าอยากได้บรรยากาศ "ออกจากห้องก็ถึงทราย" โดยไม่ต้องจ่ายราคารีสอร์ตหรู ที่นี่ตอบโจทย์</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,000–3,000 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>บลูพอร์ต</span><span class="price">8.4 กม. · 14 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">9.0 กม. · 15 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">10.5 กม. · 16 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">10.7 กม. · 16 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ติดหาดจริง เงียบ ต้นไม้เยอะ ลมดี พื้นที่กว้าง พาสัตว์เลี้ยงได้</p>
+        <p class="con"><b>ต้องยอม</b> ไกลเมือง 16 นาที ต้องขับทุกมื้อ และรีสอร์ตกว้าง<strong>อาจต้องเดินในรีสอร์ตเยอะ</strong> ต้องขอห้องใกล้ล็อบบี้/ที่จอดรถ</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sea%20Pine%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.seapine.co.th/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Seapine%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ---- zone C ---- -->
+  <h3 class="sub-head">โซนเหนือเมือง — ถนนโล่ง จอดรถง่าย แต่ต้องขับเข้าเมือง</h3>
+  <p class="dim" style="margin:-.4rem 0 1rem">โซนนี้อยู่ก่อนถึงตัวเมืองเมื่อขับมาจากกรุงเทพฯ ข้อดีคือช่วงปีใหม่รถไม่ติดเท่าในเมือง แต่ทุกมื้ออาหารต้องขับเข้าเมือง 6–12 นาที</p>
+
+  <div class="grid g2">
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-ayrest" src="images/hotels/ayrest-1.jpg" alt="สระว่ายน้ำกลางสวนของ Ayrest Hua Hin Hotel" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-ayrest" data-src="images/hotels/ayrest-1.jpg"><img src="images/hotels/ayrest-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-ayrest" data-src="images/hotels/ayrest-2.jpg"><img src="images/hotels/ayrest-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-ayrest" data-src="images/hotels/ayrest-3.jpg"><img src="images/hotels/ayrest-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">8</span><h3>Ayrest Hua Hin Hotel</h3></div>
+        <p>โรงแรมไทยโมเดิร์น สระใหญ่สวยที่สุดในลิสต์ มีร้านอาหารในโรงแรม ลิฟต์ครบ ที่จอดรถในตัวอาคาร จุดที่น่าสนใจสำหรับทริปพาพ่อแม่คือ <strong>อยู่ติดโรงพยาบาลหัวหิน</strong> เดินถึงใน 200 เมตร ถ้าเกิดไม่สบายกลางดึกก็อุ่นใจ</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~1,800–2,500 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">5.8 กม. · 5 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">6.7 กม. · 6 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">7.8 กม. · 6 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">10.0 กม. · 8 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> สระสวยมาก มีร้านอาหารในโรงแรม ลิฟต์ครบ จอดรถในตึก ติดโรงพยาบาลหัวหิน</p>
+        <p class="con"><b>ต้องยอม</b> อยู่ซอยหัวหิน 10 ทางเหนือ <strong>ไม่ใช่กลางเมืองอย่างที่หลายเว็บเขียน</strong> ต้องขับเข้าเมือง 6 นาทีทุกมื้อ</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ayrest%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.ayresthotel.com/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/hotel/th/ayrest.html" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-whale" src="images/hotels/whale-1.jpg" alt="สระว่ายน้ำดาดฟ้าของ Whale Hua Hin" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-whale" data-src="images/hotels/whale-1.jpg"><img src="images/hotels/whale-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-whale" data-src="images/hotels/whale-2.jpg"><img src="images/hotels/whale-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-whale" data-src="images/hotels/whale-3.jpg"><img src="images/hotels/whale-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">9</span><h3>Whale Hua Hin</h3></div>
+        <p>อยู่ซอยหัวหิน 8 ติดกับ Ayrest แทบจะเป็นเพื่อนบ้านกัน ห้องใหม่ที่สุดในลิสต์ ดีไซน์ทันสมัย จุดขายคือสระว่ายน้ำบนดาดฟ้าที่มองเห็นเมืองและทะเลไกลๆ บางห้องมีอ่างอาบน้ำอยู่ริมระเบียง</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,100 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,000–2,800 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">5.8 กม. · 5 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">6.7 กม. · 6 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">7.9 กม. · 6 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">10.0 กม. · 8 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ห้องใหม่ที่สุด สระดาดฟ้า มีร้านอาหาร จอดรถง่าย รถไม่ติดช่วงปีใหม่</p>
+        <p class="con"><b>ต้องยอม</b> ระยะทางเท่า Ayrest ทุกจุด แต่ราคาแพงกว่า และไม่มีโรงพยาบาลติดโรงแรมเหมือน Ayrest</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Whale%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.booking.com/searchresults.html?ss=Whale%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-babygrand" src="images/hotels/babygrand-1.jpg" alt="ระเบียงมองเห็นทะเลของ Baby Grand Hua Hin" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-babygrand" data-src="images/hotels/babygrand-1.jpg"><img src="images/hotels/babygrand-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-babygrand" data-src="images/hotels/babygrand-2.jpg"><img src="images/hotels/babygrand-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-babygrand" data-src="images/hotels/babygrand-3.jpg"><img src="images/hotels/babygrand-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">10</span><h3>Baby Grand Hua Hin</h3></div>
+        <p>บูติกโฮเทลเล็กๆ แค่ 16 ห้อง อยู่ริมหาดทางเหนือ (เขตชะอำแล้ว) ห้องมองเห็นทะเลตรงๆ เงียบมาก เหมาะถ้าอยากได้ความส่วนตัวและไม่อยากเจอคนเยอะช่วงปีใหม่</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,300 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,400–3,400 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">10.5 กม. · 12 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">11.4 กม. · 12 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">12.6 กม. · 13 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">14.7 กม. · 15 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ติดหาดจริง ห้องเห็นทะเล เงียบและส่วนตัว ที่จอดรถถึงหน้าห้อง</p>
+        <p class="con"><b>ต้องยอม</b> มีแค่ 16 ห้อง จองยาก · ไกลเมือง 12 นาที · รอบๆ ร้านอาหารน้อย ต้องขับเข้าเมืองทุกมื้อ</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baby%20Grand%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://babygrandhuahin.com/" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Baby%20Grand%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="hotel-gallery">
+        <div class="card-img"><img id="img-centara" src="images/hotels/centara-1.jpg" alt="สระว่ายน้ำและอาคารของ Centara Life Cha-Am Beach Resort" loading="lazy"></div>
+        <div class="thumbs">
+          <button type="button" class="thumb is-on" data-target="img-centara" data-src="images/hotels/centara-1.jpg"><img src="images/hotels/centara-1.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-centara" data-src="images/hotels/centara-2.jpg"><img src="images/hotels/centara-2.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="thumb" data-target="img-centara" data-src="images/hotels/centara-3.jpg"><img src="images/hotels/centara-3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hhead"><span class="hnum">11</span><h3>Centara Life Cha-Am Beach Resort</h3></div>
+        <p>โรงแรมเชนใหญ่ที่สุดในลิสต์ ติดหาดชะอำจริง สระใหญ่มีสไลเดอร์ ห้องกว้าง มีลิฟต์ มีร้านอาหารในโรงแรม บริการเป็นมาตรฐานเชนเซ็นทารา (ชื่อเดิม Centra by Centara ปรับปรุงและเปลี่ยนชื่อแล้ว)</p>
+        <ul class="facts">
+          <li><b>ราคาปกติ</b><span class="price">~1,000 บาท/คืน</span></li>
+          <li><b>ปีใหม่</b><span class="price">~2,000–3,000 บาท/คืน</span></li>
+        </ul>
+        <div class="loc">
+          <b>ขับจากโรงแรมไป</b>
+          <ul class="dist">
+            <li><span>ตลาดโต้รุ่ง</span><span class="price">19.7 กม. · 17 นาที</span></li>
+            <li><span>ใจกลางเมือง / สถานีรถไฟ</span><span class="price">20.6 กม. · 17 นาที</span></li>
+            <li><span>หาดหัวหิน</span><span class="price">21.8 กม. · 18 นาที</span></li>
+            <li><span>ตลาดซิเคด้า</span><span class="price">23.9 กม. · 20 นาที</span></li>
+          </ul>
+        </div>
+        <p class="pro"><b>ดี</b> ออกจากห้องก็ถึงทะเล ห้องกว้าง มีลิฟต์และร้านอาหารครบ บริการมาตรฐานเชน</p>
+        <p class="con"><b>ต้องยอม</b> อยู่ชะอำ ห่างหัวหิน 20 กม. <strong>ถ้าเลือกที่นี่ต้องยกแผนเที่ยวไปฝั่งชะอำแทน</strong> เพราะขับกลับไปกลับมาวันละ 2 รอบเหนื่อยเกินไป</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Centara%20Life%20Cha-Am%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a><a href="https://www.centarahotelsresorts.com/centara-life/cch" target="_blank" rel="noopener">เว็บโรงแรม</a><a href="https://www.booking.com/searchresults.html?ss=Centara%20Life%20Cha-Am%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">เช็คราคา</a></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ---- comparison ---- -->
+  <h3 class="sub-head">ตารางเทียบทั้ง 11 ที่</h3>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>โรงแรม</th><th>ทำเล</th><th class="num">ราคาปกติ</th><th class="num">ประมาณการปีใหม่</th><th>จุดเด่น</th><th class="lk">ลิงก์</th></tr></thead>
+      <thead><tr><th>#</th><th>โรงแรม</th><th>โซน</th><th class="num">ถึงเมือง</th><th class="num">ปกติ</th><th class="num">ปีใหม่</th><th>เลือกที่นี่ถ้า…</th></tr></thead>
       <tbody>
-        <tr><td><strong>Maleesa Place</strong></td><td>กลางเมือง ห่างสถานี 1 กม.</td><td class="num">700</td><td class="num">1,400–2,000</td><td>สไตล์คอนโด มีสระ ฟิตเนส ดาดฟ้า</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Maleesa%20Place%20Hua%20Hin" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=Maleesa%20Place%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>Norndee Hotel</strong></td><td>ใกล้ตลาดซิเคด้า</td><td class="num">1,000</td><td class="num">1,800–2,600</td><td>ห้องเล็กแต่ออกแบบดี มีสระ</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Norndee%20Hotel%20Hua%20Hin" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=Norndee%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>Seamira House</strong></td><td>กลางเมือง</td><td class="num">1,000</td><td class="num">1,800–2,600</td><td>มีสระ ฟิตเนส ห้องสตูดิโอถูกสุด</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>Seapine Recreation Centre</strong></td><td>หาดสวนสน</td><td class="num">1,000</td><td class="num">2,000–3,000</td><td>ติดหาด มีสระหลายสระ พาสัตว์เลี้ยงได้</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sea%20Pine%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=Seapine%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>Baby Grand Hua Hin</strong></td><td>ติดหาด</td><td class="num">1,300</td><td class="num">2,400–3,400</td><td>วิวพระอาทิตย์ตก มีสระ</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baby%20Grand%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=Baby%20Grand%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>The Sea Cret Hua Hin</strong></td><td>ติดหาด</td><td class="num">1,400</td><td class="num">2,600–3,600</td><td>ติดหาด มีอาฟเตอร์นูนที</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Sea%20Cret%20Hua%20Hin%20Hotel" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/searchresults.html?ss=The%20Sea%20Cret%20Hua%20Hin" target="_blank" rel="noopener">ราคา</a></div></td></tr>
-        <tr><td><strong>City Beach Resort</strong></td><td>กลางเมือง ติดห้าง</td><td class="num">1,200–1,800</td><td class="num">2,200–3,200</td><td>เชื่อมกับศูนย์การค้า จอดรถฟรี</td><td class="lk"><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=City%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">แผนที่</a><a href="https://www.booking.com/hotel/th/city-beach-resort.html" target="_blank" rel="noopener">ราคา</a></div></td></tr>
+        <tr class="hl-row"><td class="num">1</td><td><strong>City Beach Resort</strong></td><td>กลางเมือง</td><td class="num">1 นาที</td><td class="num">1,200–1,800</td><td class="num">2,200–3,200</td><td>อยากขับสั้นที่สุด มีลิฟต์ ติดห้าง</td></tr>
+        <tr class="hl-row"><td class="num">2</td><td><strong>เคียงหาด บีช</strong></td><td>กลางเมือง</td><td class="num">3 นาที</td><td class="num">600</td><td class="num">1,200–1,800</td><td>อยากประหยัดที่สุด และใกล้ทะเล</td></tr>
+        <tr><td class="num">3</td><td><strong>Seamira House</strong></td><td>กลางเมือง</td><td class="num">2 นาที</td><td class="num">1,000</td><td class="num">1,800–2,600</td><td>อยากได้ห้องใหม่ มีครัว ใกล้เมือง</td></tr>
+        <tr><td class="num">4</td><td><strong>Maleesa Place</strong></td><td>กลางเมือง</td><td class="num">4 นาที</td><td class="num">700</td><td class="num">1,400–2,000</td><td>อยากถูกแต่ห้องใหม่ มีดาดฟ้านั่งเล่น</td></tr>
+        <tr><td class="num">5</td><td><strong>The Sea Cret</strong></td><td>กลางเมือง</td><td class="num">4 นาที</td><td class="num">1,400</td><td class="num">2,600–3,600</td><td>ยอมจ่ายเพิ่มเพื่อโรงแรมสวย สระใหญ่</td></tr>
+        <tr><td class="num">6</td><td><strong>Norndee Hotel</strong></td><td>ซิเคด้า</td><td class="num">5 นาที</td><td class="num">1,000</td><td class="num">1,800–2,600</td><td>อยากเดินตลาดซิเคด้าหลายคืน</td></tr>
+        <tr><td class="num">7</td><td><strong>Seapine</strong></td><td>หาดสวนสน</td><td class="num">16 นาที</td><td class="num">1,000</td><td class="num">2,000–3,000</td><td>อยากติดหาดจริง เงียบ ไม่เกี่ยงระยะ</td></tr>
+        <tr><td class="num">8</td><td><strong>Ayrest</strong></td><td>เหนือเมือง</td><td class="num">6 นาที</td><td class="num">1,000</td><td class="num">1,800–2,500</td><td>อยากได้สระสวยและอยู่ติดโรงพยาบาล</td></tr>
+        <tr><td class="num">9</td><td><strong>Whale Hua Hin</strong></td><td>เหนือเมือง</td><td class="num">6 นาที</td><td class="num">1,100</td><td class="num">2,000–2,800</td><td>อยากได้ห้องใหม่ที่สุด สระดาดฟ้า</td></tr>
+        <tr><td class="num">10</td><td><strong>Baby Grand</strong></td><td>เหนือเมือง</td><td class="num">12 นาที</td><td class="num">1,300</td><td class="num">2,400–3,400</td><td>อยากได้ห้องเห็นทะเล เงียบ ส่วนตัว</td></tr>
+        <tr><td class="num">11</td><td><strong>Centara Life ชะอำ</strong></td><td>ชะอำ</td><td class="num">17 นาที</td><td class="num">1,000</td><td class="num">2,000–3,000</td><td>ยอมย้ายแผนไปเที่ยวฝั่งชะอำแทน</td></tr>
       </tbody>
     </table>
+  </div>
+  <p class="dim" style="margin-top:.6rem">"ถึงเมือง" = เวลาขับรถจากโรงแรมถึงสถานีรถไฟหัวหินในสภาพจราจรปกติ · ราคาเป็นบาทต่อคืน</p>
+
+  <div class="note">
+    <strong>ถ้าให้เป้เลือกให้</strong> — เอา <strong>City Beach Resort</strong> ถ้าอยากให้ทริปนี้สบายที่สุด เพราะขับออกไปกินข้าวสั้นสุด มีลิฟต์ จอดรถฟรีในตึก และถ้าฝนตกหรือแดดร้อนก็เดินเข้าห้างที่เชื่อมกันได้เลย · เอา <strong>เคียงหาด บีช</strong> ถ้าอยากประหยัดแล้วเอางบไปลงกับค่าอาหาร · เอา <strong>Ayrest</strong> ถ้ากังวลเรื่องสุขภาพพ่อแม่เป็นพิเศษ เพราะอยู่ติดโรงพยาบาลหัวหิน แลกกับการขับเข้าเมือง 6 นาทีทุกมื้อ
   </div>
 
   <div class="note note-red">
@@ -407,6 +811,8 @@ footer p{margin:.2rem 0}
     <strong>3 คนจองห้องยังไง</strong> — งบนี้แนะนำจองห้องเตียงคู่ 1 ห้อง แล้วขอเตียงเสริม บวกประมาณ 500–800 บาท/คืน (โรงแรมระดับนี้ค่าเตียงเสริมถูกกว่าโรงแรมใหญ่)<br><br>
     <strong>ตอนจองต้องขอ 3 อย่างนี้</strong> — ห้องชั้นล่างหรือใกล้ลิฟต์ที่สุด · เตียงแยก 2 เตียง · ห้องน้ำแบบไม่มีขอบอ่างสูงและมีราวจับถ้ามี · แล้วโทรยืนยันอีกครั้งก่อนเดินทาง 1 สัปดาห์
   </div>
+
+  <p class="dim">รูปทั้งหมดมาจากเว็บไซต์ทางการของโรงแรมและหน้าโรงแรมบนเว็บจองที่พัก ใช้เพื่อประกอบการตัดสินใจเท่านั้น · ระยะทางและเวลาขับรถคำนวณจากเส้นทางถนนจริง (OSRM/OpenStreetMap) เมื่อ 21 สิงหาคม 2569</p>
 </section>
 
 <!-- ============ PLAN ============ -->
@@ -877,5 +1283,78 @@ footer p{margin:.2rem 0}
 </footer>
 
 </main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* ---- สลับรูปในการ์ดโรงแรม ---- */
+document.querySelectorAll('.thumbs').forEach(function(box){
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('.thumb');
+    if(!b) return;
+    var main = document.getElementById(b.dataset.target);
+    if(main) main.src = b.dataset.src;
+    box.querySelectorAll('.thumb').forEach(function(t){ t.classList.toggle('is-on', t === b); });
+  });
+});
+
+/* ---- แผนที่โรงแรม ---- */
+(function(){
+  var el = document.getElementById('hotelmap');
+  if(!el || typeof L === 'undefined') return;
+
+  var hotels = [
+    [1,'City Beach Resort','กลางเมือง · ขับถึงเมือง 1 นาที','2,200–3,200',12.5686903,99.9584734],
+    [2,'เคียงหาด บีช หัวหิน','กลางเมือง · ห่างหาด 400 ม.','1,200–1,800',12.5566135,99.9613622],
+    [3,'Seamira House','กลางเมือง · ขับถึงเมือง 2 นาที','1,800–2,600',12.557429,99.956649],
+    [4,'Maleesa Place','กลางเมือง · ขับถึงเมือง 4 นาที','1,400–2,000',12.5569463,99.9587418],
+    [5,'The Sea Cret Hua Hin','ใกล้บลูพอร์ต · ขับถึงเมือง 4 นาที','2,600–3,600',12.5512103,99.9630225],
+    [6,'Norndee Hotel','ซิเคด้า · ขับถึงเมือง 5 นาที','1,800–2,600',12.535199,99.964922],
+    [7,'Seapine Beach Golf & Resort','หาดสวนสน · ขับถึงเมือง 16 นาที','2,000–3,000',12.5030488,99.9737483],
+    [8,'Ayrest Hua Hin Hotel','เหนือเมือง ซอย 10 · ขับถึงเมือง 6 นาที','1,800–2,500',12.6101131,99.949885],
+    [9,'Whale Hua Hin','เหนือเมือง ซอย 8 · ขับถึงเมือง 6 นาที','2,000–2,800',12.610429,99.949337],
+    [10,'Baby Grand Hua Hin','ริมหาดทางเหนือ · ขับถึงเมือง 12 นาที','2,400–3,400',12.634258,99.9551437],
+    [11,'Centara Life Cha-Am','ชะอำ · ขับถึงเมือง 17 นาที','2,000–3,000',12.7362563,99.9653748]
+  ];
+  var spots = [
+    ['สถานีรถไฟหัวหิน',12.5646241,99.9551707],
+    ['ตลาดโต้รุ่งหัวหิน',12.5710176,99.9552465],
+    ['หาดหัวหิน',12.5555214,99.9639288],
+    ['บลูพอร์ต',12.5480201,99.9616412],
+    ['ตลาดซิเคด้า',12.5343519,99.9662124],
+    ['ตลาดแทมมารีน',12.5333498,99.9661043],
+    ['เขาตะเกียบ',12.5146556,99.9821859],
+    ['โรงพยาบาลหัวหิน',12.6074589,99.9472069]
+  ];
+
+  var map = L.map(el, {scrollWheelZoom:false}).setView([12.575,99.960], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; ผู้ร่วมสร้าง <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  var townBounds = [], allBounds = [];
+  spots.forEach(function(s){
+    L.marker([s[1],s[2]], {icon: L.divIcon({className:'', html:'<div class="pin pin-spot"></div>', iconSize:[18,18], iconAnchor:[9,9]})})
+     .addTo(map).bindPopup('<b>'+s[0]+'</b><br>จุดหมายในแผนเที่ยว');
+  });
+  hotels.forEach(function(h){
+    allBounds.push([h[4],h[5]]);
+    if(h[0] <= 10) townBounds.push([h[4],h[5]]);
+    L.marker([h[4],h[5]], {icon: L.divIcon({className:'', html:'<div class="pin">'+h[0]+'</div>', iconSize:[27,27], iconAnchor:[13,13]})})
+     .addTo(map)
+     .bindPopup('<b>'+h[1]+'</b><br>'+h[2]+'<br><span class="price">ปีใหม่ ~'+h[3]+' บาท/คืน</span>');
+  });
+  function fitTown(){ map.fitBounds(townBounds, {padding:[38,38]}); }
+  function fitAll(){ map.fitBounds(allBounds, {padding:[34,34]}); }
+  fitTown();
+  var b1 = document.getElementById('map-town'), b2 = document.getElementById('map-all');
+  if(b1 && b2){
+    b1.addEventListener('click', function(){ fitTown(); b1.classList.add('is-on'); b2.classList.remove('is-on'); });
+    b2.addEventListener('click', function(){ fitAll(); b2.classList.add('is-on'); b1.classList.remove('is-on'); });
+  }
+  map.on('click', function(){ map.scrollWheelZoom.enable(); });
+  map.on('mouseout', function(){ map.scrollWheelZoom.disable(); });
+})();
+</script>
 </body>
 </html>
