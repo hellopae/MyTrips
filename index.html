@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ทริปหัวหิน ปีใหม่ 2570</title>
-<meta name="description" content="แผนเที่ยวหัวหิน 3 วัน 2 คืน 30 ธ.ค. 2569 – 1 ม.ค. 2570 พาพ่อกับแม่ไปพักผ่อน พักที่ Seamira House ห้อง 3 คน ชั้น 5 มีลิฟต์ พร้อมเบอร์โทรจองร้านอาหารทุกร้าน">
+<meta name="description" content="แผนเที่ยวหัวหิน 3 วัน 2 คืน 30 ธ.ค. 2569 – 1 ม.ค. 2570 พาพ่อกับแม่ พักที่ Seamira House ห้อง 3 คน ชั้น 5 มีลิฟต์ พร้อมรูปห้อง รูปร้านอาหาร เมนู เบอร์โทรจอง และเส้นทางขับรถจากโรงแรมไปทุกร้าน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Trirong:wght@500;600;700&display=swap">
@@ -317,6 +317,62 @@ tr.hl-row td{background:var(--red-soft)}
   .dist li{flex-direction:column;gap:.05rem}
   .dist .price{align-self:flex-start}
 }
+
+/* ============ big gallery (hotel + restaurants) ============ */
+.biggal{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.biggal-main{position:relative;background:var(--surface-2);aspect-ratio:16/10;max-height:600px}
+.biggal-main img{width:100%;height:100%;object-fit:cover;display:block}
+.biggal-cap{
+  margin:0;padding:.7rem 1rem .75rem;font-size:.92rem;color:var(--ink-2);
+  background:var(--surface-2);border-top:1px solid var(--line);min-height:2.6rem;
+}
+.biggal-cap b{color:var(--ink);font-weight:600}
+.biggal-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:2px;background:var(--line);border-top:1px solid var(--line)}
+.biggal-strip .thumb{padding:0;border:0;background:var(--surface-2);cursor:pointer;display:block;aspect-ratio:4/3;overflow:hidden;position:relative;opacity:.6;transition:opacity .15s}
+.biggal-strip .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.biggal-strip .thumb:hover,.biggal-strip .thumb.is-on{opacity:1}
+.biggal-strip .thumb.is-on::after{content:"";position:absolute;inset:0;border:3px solid var(--red)}
+@media (max-width:640px){
+  .biggal-main{aspect-ratio:4/3}
+  .biggal-strip{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ============ restaurant card ============ */
+.rest{margin-bottom:2.5rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.rest .biggal{border:0;border-radius:0;box-shadow:none}
+.rest-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .9rem;padding:1.1rem 1.4rem;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.rest-when{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#FFF9F0;background:var(--red);padding:.25rem .6rem;border-radius:4px;font-weight:600}
+.rest-head h3{font-size:1.35rem;flex:1 1 auto;margin:0}
+.rest-body{padding:1.25rem 1.4rem 1.4rem}
+.rest-body>p{margin:0 0 1rem}
+.rinfo{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.55rem .9rem}
+.rinfo li{display:flex;flex-direction:column;gap:.12rem;background:var(--surface-2);border-radius:8px;padding:.55rem .75rem}
+.rinfo b{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.rinfo span{color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.rinfo a{color:var(--red)}
+.rbook{border-left:3px solid var(--red);background:var(--red-soft);border-radius:0 8px 8px 0;padding:.7rem .95rem;margin:0 0 1rem;font-size:.92rem;line-height:1.65}
+.rbook.ok{border-left-color:var(--sea);background:var(--sea-soft)}
+.ract{display:flex;flex-wrap:wrap;gap:.5rem}
+.ract a,.ract button{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.03em;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  padding:.5rem .85rem;border-radius:8px;text-decoration:none;cursor:pointer;display:inline-block;
+}
+.ract a:hover,.ract button:hover{border-color:var(--red);color:var(--red)}
+.ract .go{background:var(--red);border-color:var(--red);color:#FFF9F0}
+.ract .go:hover{opacity:.88;color:#FFF9F0}
+
+/* ============ route map ============ */
+.routebtns{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+.rbtn{
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;padding:.45rem .8rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.rbtn i{width:.6rem;height:.6rem;border-radius:50%;background:currentColor;display:inline-block;font-style:normal}
+.rbtn:hover{border-color:var(--ink-3)}
+.rbtn.is-on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.pin-home{background:#1F1A16 !important;color:#FFF9F0 !important;font-size:.7rem !important}
 </style>
 </head>
 <body>
@@ -329,7 +385,7 @@ tr.hl-row td{background:var(--red-soft)}
       <p class="hero-sub">ทริปที่ออกแบบมาให้เดินน้อยที่สุด จอดรถถึงหน้าร้าน นั่งกินนั่งชมวิว แล้วกลับไปนอนพักที่โรงแรม</p>
       <div class="hero-facts">
         <span>3 คน</span>
-        <span>Seamira House ชั้น 5</span>
+        <span>Seamira House ห้อง 3 คน</span>
         <span>งบรวม ~16,500 บาท</span>
         <span>เดินสูงสุด 200 ม./จุด</span>
       </div>
@@ -341,6 +397,7 @@ tr.hl-row td{background:var(--red-soft)}
   <div class="nav-in">
     <a href="#overview">ภาพรวม</a>
     <a href="#hotel">ที่พัก</a>
+    <a href="#route">เส้นทาง</a>
     <a href="#plan">แผน 3 วัน</a>
     <a href="#food">ร้านอาหาร</a>
     <a href="#places">จุดแวะ</a>
@@ -369,7 +426,7 @@ tr.hl-row td{background:var(--red-soft)}
     <div class="card"><div class="card-body">
       <span class="tag tag-sea">ที่พัก</span>
       <h3>Seamira House ชั้น 5</h3>
-      <p>เลือกแล้ว — ห้อง 3 คน เตียงใหญ่ 1 + เตียงเล็ก 1 อยู่ชั้น 5 ขึ้นด้วยลิฟต์ อาหารเช้ารวมทั้ง 2 เช้า จอดรถฟรี มีสระน้ำเกลือ ใกล้บลูพอร์ตกับซิเคด้า</p>
+      <p>ห้อง 3 คน เตียงใหญ่ 1 + เตียงเล็ก 1 อยู่ชั้น 5 ขึ้นด้วยลิฟต์ อาหารเช้ารวมทั้ง 2 เช้า จอดรถฟรี มีสระน้ำเกลือ ใกล้บลูพอร์ตกับซิเคด้า — <a href="#hotel">ดูรูปห้องจริง</a></p>
     </div></div>
     <div class="card"><div class="card-body">
       <span class="tag tag-sea">กิจกรรมหลัก</span>
@@ -394,128 +451,86 @@ tr.hl-row td{background:var(--red-soft)}
 <section id="hotel">
   <div class="sec-head">
     <p class="eyebrow">ที่พัก</p>
-    <h2>เลือกแล้ว — Seamira House</h2>
-    <p>ตัดจาก 11 ที่เหลือ 2 ที่ แล้วสรุปที่ <strong>Seamira House</strong> ห้องสำหรับ 3 คน เตียงใหญ่ 1 + เตียงเล็ก 1 อยู่ชั้น 5 มีลิฟต์ · ข้างล่างเก็บการเทียบกับ City Beach Resort ไว้เป็นตัวสำรอง เผื่อจองไม่ทันหรือเรตปีใหม่แพงเกินไป</p>
+    <h2>Seamira House</h2>
+    <p>ห้องสำหรับ 3 คน <strong>เตียงใหญ่ 1 + เตียงเล็ก 1 อยู่ชั้น 5 ขึ้นด้วยลิฟต์</strong> · 2 คืน 30–31 ธ.ค. 2569 · อาหารเช้ารวมทั้ง 2 เช้า · จอดรถฟรี</p>
+  </div>
+
+  <div class="biggal" style="margin-bottom:1.4rem">
+    <div class="biggal-main"><img id="img-hotel" src="images/hotel/seamira-02.jpg" alt="ห้องพักที่มีเตียงใหญ่และเตียงเล็กริมหน้าต่างมองเห็นวิวเมืองและภูเขา"></div>
+    <p class="biggal-cap" id="cap-hotel"><b>ห้องแบบที่จอง</b> — เตียงใหญ่อยู่ขวา เตียงเล็กเป็นเบาะยาวริมหน้าต่างบานใหญ่ มองเห็นวิวเมืองและเขา พื้นเรียบไม่มีธรณีประตู</p>
+    <div class="biggal-strip" data-gal="hotel">
+      <button type="button" class="thumb is-on" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-02.jpg" data-text="&lt;b&gt;ห้องแบบที่จอง&lt;/b&gt; — เตียงใหญ่อยู่ขวา เตียงเล็กเป็นเบาะยาวริมหน้าต่างบานใหญ่ มองเห็นวิวเมืองและเขา พื้นเรียบไม่มีธรณีประตู"><img src="images/hotel/seamira-02.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-03.jpg" data-text="&lt;b&gt;อีกแบบของห้องนอน&lt;/b&gt; — เตียงใหญ่ริมหน้าต่างสูงเต็มผนัง มีโซฟาและโต๊ะข้างเตียง เตียงไม่สูง ลุกนั่งง่าย"><img src="images/hotel/seamira-03.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-04.jpg" data-text="&lt;b&gt;โซนนั่งเล่นในห้อง&lt;/b&gt; — มีโซฟายาวกับโต๊ะกินข้าว นั่งเล่นในห้องได้โดยไม่ต้องลงไปล็อบบี้"><img src="images/hotel/seamira-04.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-05.jpg" data-text="&lt;b&gt;ครัวเล็กในห้อง&lt;/b&gt; — มีตู้เย็น เตา อ่างล้าง ต้มน้ำชงกาแฟหรืออุ่นอาหารให้พ่อแม่ในห้องได้"><img src="images/hotel/seamira-05.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-06.jpg" data-text="&lt;b&gt;ห้องน้ำ&lt;/b&gt; — แยกโซนแห้งโซนเปียก อ่างล้างหน้าลอยตัว ตอนจองขอห้องที่ไม่มีขอบอ่างอาบสูง"><img src="images/hotel/seamira-06.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-01.jpg" data-text="&lt;b&gt;ตัวอาคารและสระ&lt;/b&gt; — ตึกใหม่ ระเบียงทุกห้อง สระอยู่กลางโครงการ เดินจากลิฟต์ถึงสระไม่ไกล"><img src="images/hotel/seamira-01.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-07.jpg" data-text="&lt;b&gt;สระว่ายน้ำเกลือ&lt;/b&gt; — ยาวตลอดแนวอาคาร มีขั้นบันไดลงตื้นๆ นั่งแช่เท้าได้"><img src="images/hotel/seamira-07.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-08.jpg" data-text="&lt;b&gt;โซนโต๊ะริมสระ&lt;/b&gt; — ที่นั่งมีพนักพิง ร่มเงาเยอะ นั่งกินกาแฟตอนเช้าหรือนั่งรอเวลาได้สบาย"><img src="images/hotel/seamira-08.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="thumb" data-target="img-hotel" data-cap="cap-hotel" data-src="images/hotel/seamira-09.jpg" data-text="&lt;b&gt;ทางเดินในตึก&lt;/b&gt; — นี่คือเหตุผลที่ต้องขอห้องใกล้ลิฟต์ ทางเดินยาวมาก ถ้าได้ห้องปลายทางเดินจะเดินไกลทุกครั้ง"><img src="images/hotel/seamira-09.jpg" alt="" loading="lazy"></button>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:1.4rem">
+    <div class="card"><div class="card-body">
+      <span class="tag tag-sea">ต้องรู้</span>
+      <h3>ลิฟต์ · อาหารเช้า</h3>
+      <p><strong>มีลิฟต์</strong> ตึกใหม่ ขึ้นชั้น 5 ได้ตลอด · <strong>มีอาหารเช้า</strong> เสิร์ฟทุกวันในโรงแรม มีห้องอาหารไทยของตัวเอง รีวิวชมว่าอร่อยและเลือกได้เยอะ — ตอนจองถามให้ชัดว่ารวมครบ 3 คน ทั้ง 2 เช้า</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <span class="tag tag-sea">ตัวเลข</span>
+      <h3>ราคาและเวลา</h3>
+      <p>ปีใหม่ประมาณ <span class="price">1,800–2,600 บาท/คืน</span> รวม 2 คืนราว <span class="price">3,600–5,200 บาท</span> · เช็คอิน 15:00 · เช็คเอาท์ 12:00 · จอดรถฟรีในโครงการ · <em>ราคายังเป็นการประมาณการ ต้องโทรยืนยัน</em></p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <span class="tag tag-red">ติดต่อ</span>
+      <h3>ที่อยู่และเบอร์</h3>
+      <p>8/8 ซ.หัวหิน 94 ถ.เพชรเกษม ต.หัวหิน (ใกล้ห้างบลูพอร์ต)<br><a href="tel:+66894837777">โทร 089 483 7777</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">เปิดใน Google Maps</a></p>
+    </div></div>
   </div>
 
   <div class="note note-red">
-    <strong>สรุปห้องที่จะจอง</strong><br>
-    <strong>Seamira House</strong> · 8/8 ซ.หัวหิน 94 ถ.เพชรเกษม (ใกล้บลูพอร์ต) · โทร <a href="tel:+66894837777">089 483 7777</a><br>
-    ห้อง 3 คน — <strong>เตียงใหญ่ 1 + เตียงเล็ก 1 · ชั้น 5 · ขึ้นด้วยลิฟต์</strong> · 2 คืน 30–31 ธ.ค. 2569 · เช็คอิน 15:00 / เช็คเอาท์ 12:00 · อาหารเช้ารวม<br><br>
-    <strong>ตอนโทรยืนยัน ขอเพิ่ม 4 ข้อนี้</strong> — 1) ขอห้อง <strong>ชั้น 5 ที่ใกล้ลิฟต์ที่สุด</strong> เพราะทางเดินในตึกยาว · 2) ขอฝั่งที่<strong>ไกลจากถนนและร้านกลางคืน</strong> รีวิวบางรายบอกได้ยินเสียง · 3) ถามให้ชัดว่า <strong>อาหารเช้ารวมครบ 3 คนไหม ทั้ง 2 เช้า</strong> · 4) ถามว่า <strong>คืน 31 ธ.ค. บังคับซื้อ Gala Dinner ไหม</strong> และปีใหม่กำหนดขั้นต่ำกี่คืน (ถ้าบังคับ 3 คืนจะจอง 2 คืนไม่ได้)<br><br>
+    <strong>ตอนโทรยืนยัน ขอ 4 ข้อนี้</strong><br>
+    1. ขอห้อง <strong>ชั้น 5 ที่ใกล้ลิฟต์ที่สุด</strong> — ดูรูปทางเดินในแกลเลอรีข้างบน ถ้าได้ห้องปลายทางเดินจะเดินไกลมากทุกครั้ง<br>
+    2. ขอฝั่งที่ <strong>ไกลจากถนนและร้านกลางคืน</strong> รีวิวบางรายบอกได้ยินเสียงตอนดึก<br>
+    3. ถามให้ชัดว่า <strong>อาหารเช้ารวมครบ 3 คนไหม ทั้ง 2 เช้า</strong> ถ้าไม่รวมคนละเท่าไหร่<br>
+    4. ถามว่า <strong>คืน 31 ธ.ค. บังคับซื้อ Gala Dinner ไหม</strong> และปีใหม่กำหนดขั้นต่ำกี่คืน (ถ้าบังคับ 3 คืน จะจอง 2 คืนไม่ได้)<br><br>
     จดชื่อคนที่รับเรื่องไว้ แล้ว<strong>โทรยืนยันอีกครั้งก่อนเดินทาง 1 สัปดาห์</strong> โดยเฉพาะเรื่องชั้น 5 กับใกล้ลิฟต์
   </div>
 
-  <!-- ---- cards ---- -->
-  <h3 class="sub-head">รูปจริง</h3>
-  <div class="grid g2">
-
-    <article class="card pick">
-      <div class="pick-flag">เลือกที่นี่</div>
-      <div class="hotel-gallery">
-        <div class="card-img"><img id="img-seamira" src="images/hotels/seamira-1.jpg" alt="อาคารและสระว่ายน้ำของ Seamira House หัวหิน" loading="lazy"></div>
-        <div class="thumbs thumbs-5">
-          <button type="button" class="thumb is-on" data-target="img-seamira" data-src="images/hotels/seamira-1.jpg"><img src="images/hotels/seamira-1.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-2.jpg"><img src="images/hotels/seamira-2.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-4.jpg"><img src="images/hotels/seamira-4.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-5.jpg"><img src="images/hotels/seamira-5.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-seamira" data-src="images/hotels/seamira-3.jpg"><img src="images/hotels/seamira-3.jpg" alt="" loading="lazy"></button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="hhead"><span class="hnum">1</span><h3>Seamira House</h3></div>
-        <p>อาคารสร้างใหม่สไตล์อพาร์ตโฮเทล ห้องดีไซน์ทันสมัย มีครัวเล็ก ตู้เย็น ไมโครเวฟ ต้มน้ำชงกาแฟให้พ่อแม่ในห้องได้ อยู่ใต้เมืองใกล้ห้างบลูพอร์ต ขับเข้าเมืองราว 2 นาที และมีอาหารเช้าเสิร์ฟทุกวันในโรงแรม</p>
-        <ul class="facts">
-          <li><b>ห้องที่จอง</b><span>3 คน · เตียงใหญ่ 1 + เตียงเล็ก 1 · ชั้น 5</span></li>
-          <li><b>ลิฟต์</b><span>มี (ตึกใหม่)</span></li>
-          <li><b>อาหารเช้า</b><span>มี เสิร์ฟทุกวัน รีวิวชมว่าดี</span></li>
-          <li><b>ปีใหม่</b><span class="price">~1,800–2,600 บาท/คืน</span></li>
-        </ul>
-        <p class="pro"><b>ดี</b> ห้องใหม่และสะอาด · อาหารเช้ารวมทั้ง 2 เช้า · ถูกกว่า City Beach ราว 400–600 บาท/คืน · มีครัวเล็กในห้อง · ใกล้บลูพอร์ต หลบร้อนได้ · <strong>ใกล้ซิเคด้าและเขาตะเกียบ ซึ่งเป็น 2 จุดหลักของทริปนี้</strong></p>
-        <p class="con"><b>ต้องยอม</b> ทางเดินในตึกยาว ต้องขอห้องใกล้ลิฟต์ · บริการแบบอพาร์ตเมนต์ ไม่ใช่โรงแรมเต็มรูปแบบ · รีวิวบางรายบอกได้ยินเสียงร้านกลางคืนใกล้ๆ ให้ขอห้องฝั่งในสุด</p>
-        <div class="links"><a href="tel:+66894837777">โทร 089 483 7777</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Seamira%20House%20Hua%20Hin" target="_blank" rel="noopener">Google Maps</a><a href="https://www.booking.com/hotel/th/seamira-house-huahin.html?checkin=2026-12-30&amp;checkout=2027-01-01&amp;group_adults=3&amp;no_rooms=1&amp;selected_currency=THB" target="_blank" rel="noopener">เช็คราคา 30 ธ.ค.–1 ม.ค.</a></div>
-      </div>
-    </article>
-
-    <article class="card pick pick-2">
-      <div class="pick-flag">สำรองไว้</div>
-      <div class="hotel-gallery">
-        <div class="card-img"><img id="img-citybeach" src="images/hotels/citybeach-1.jpg" alt="อาคาร City Beach Resort หัวหิน" loading="lazy"></div>
-        <div class="thumbs thumbs-5">
-          <button type="button" class="thumb is-on" data-target="img-citybeach" data-src="images/hotels/citybeach-1.jpg"><img src="images/hotels/citybeach-1.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-2.jpg"><img src="images/hotels/citybeach-2.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-4.jpg"><img src="images/hotels/citybeach-4.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-3.jpg"><img src="images/hotels/citybeach-3.jpg" alt="" loading="lazy"></button>
-          <button type="button" class="thumb" data-target="img-citybeach" data-src="images/hotels/citybeach-5.jpg"><img src="images/hotels/citybeach-5.jpg" alt="" loading="lazy"></button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="hhead"><span class="hnum">2</span><h3>City Beach Resort</h3></div>
-        <p>ตึกใหญ่ใจกลางเมือง บนถนนดำเนินเกษม ห่างสี่แยกเจ๊กเปี๊ยะแค่ 1 กิโลเมตร ขับไปร้านอาหารและตลาดในเมืองสั้นที่สุด ห้องเป็นสไตล์เก่าแต่กว้าง มีระเบียงทุกห้อง — เก็บไว้เป็นตัวสำรองถ้า Seamira เต็มหรือเรตแพงเกิน</p>
-        <ul class="facts">
-          <li><b>ลิฟต์</b><span>มี ทุกชั้น (รุ่นเก่า)</span></li>
-          <li><b>อาหารเช้า</b><span>มี แต่หลายเรตต้องจ่ายเพิ่ม ~280 บาท/คน</span></li>
-          <li><b>ปีใหม่</b><span class="price">~2,200–3,200 บาท/คืน</span></li>
-        </ul>
-        <p class="pro"><b>ดี</b> ทำเลกลางเมืองที่สุด · จอดรถฟรีในตึก · ห้องกว้าง มีระเบียง · สระ 2 แห่ง · รีเซปชัน 24 ชม.</p>
-        <p class="con"><b>ต้องยอม</b> ตกแต่งเก่า ลิฟต์รุ่นเก่า · ราคาปีใหม่แพงกว่า · อาหารเช้าหลายเรตต้องจ่ายเพิ่ม · ไกลซิเคด้ากว่า</p>
-        <div class="links"><a href="tel:+6632512870">โทร 032 512 870</a><a href="https://www.google.com/maps/search/?api=1&amp;query=City%20Beach%20Resort%20Hua%20Hin" target="_blank" rel="noopener">Google Maps</a><a href="https://www.booking.com/hotel/th/city-beach-resort.html?checkin=2026-12-30&amp;checkout=2027-01-01&amp;group_adults=3&amp;no_rooms=1&amp;selected_currency=THB" target="_blank" rel="noopener">เช็คราคา 30 ธ.ค.–1 ม.ค.</a></div>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- ---- head-to-head ---- -->
-  <h3 class="sub-head">ทำไมถึงเลือก Seamira — เทียบให้ดูอีกที</h3>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>หัวข้อ</th><th class="hl">Seamira House</th><th>City Beach Resort</th></tr></thead>
-      <tbody>
-        <tr><td><strong>แบบไหน</strong></td><td class="hl">อพาร์ตโฮเทล 4 ดาว สร้างใหม่ 176 ห้อง</td><td>โรงแรม 3 ดาว ตึกเก่าแต่ดูแลดี 7.6/10 จาก 700 รีวิว</td></tr>
-        <tr><td><strong>ที่อยู่</strong></td><td class="hl">8/8 ซ.หัวหิน 94 ถ.เพชรเกษม ใต้เมือง ใกล้บลูพอร์ต</td><td>16 ถ.ดำเนินเกษม (ปากซอยหัวหิน 59) กลางเมือง</td></tr>
-        <tr class="hl-row"><td><strong>มีลิฟต์ไหม</strong></td><td class="hl"><strong>มี</strong> — ตึกใหม่ ลิฟต์ใหม่ ห้องอยู่ชั้น 5 ขึ้นลิฟต์ได้ตลอด</td><td><strong>มี</strong> — ขึ้นห้องด้วยลิฟต์ได้ทุกชั้น (ลิฟต์รุ่นเก่า)</td></tr>
-        <tr class="hl-row"><td><strong>มีอาหารเช้าไหม</strong></td><td class="hl"><strong>มี</strong> อาหารเช้าชุดใหญ่ทุกวัน มีห้องอาหารไทยในโรงแรม รีวิวชมว่าอร่อยและมีให้เลือกเยอะ</td><td><strong>มี</strong> ที่ห้องอาหารไลย์กรัม — <strong>แต่หลายเรตไม่รวม</strong> ซื้อเพิ่มราว 250–300 บาท/คน</td></tr>
-        <tr><td><strong>ราคาปกติ</strong></td><td class="hl">~1,200–1,600 บาท/คืน</td><td>~1,000–1,800 บาท/คืน</td></tr>
-        <tr class="hl-row"><td><strong>ราคาช่วง 30 ธ.ค.–1 ม.ค.</strong><br><span class="dim">ประมาณการ ต้องโทรยืนยัน</span></td><td class="hl"><span class="price">~1,800–2,600</span> บาท/คืน</td><td><span class="price">~2,200–3,200</span> บาท/คืน</td></tr>
-        <tr><td><strong>รวม 2 คืน</strong></td><td class="hl"><span class="price">~3,600–5,200</span> บาท</td><td><span class="price">~4,400–6,400</span> บาท</td></tr>
-        <tr><td><strong>ที่จอดรถ</strong></td><td class="hl">ฟรี ในโครงการ</td><td>ฟรี ในตัวอาคาร</td></tr>
-        <tr><td><strong>สระ / อื่นๆ</strong></td><td class="hl">สระน้ำเกลือ ฟิตเนส ห้องนั่งเล่นรวม ในห้องมีครัวเล็ก ตู้เย็น ไมโครเวฟ</td><td>สระกลางแจ้ง สระดาดฟ้า ห้องอาหาร บาร์ เปิด 24 ชม.</td></tr>
-        <tr><td><strong>เช็คอิน / เช็คเอาท์</strong></td><td class="hl">15:00 / 12:00</td><td>14:00 / 12:00</td></tr>
-        <tr class="hl-row"><td><strong>เบอร์โทร</strong></td><td class="hl"><a href="tel:+66894837777">089 483 7777</a></td><td><a href="tel:+6632512870">032 512 870-4</a> · <a href="tel:+66816348687">081 634 8687</a><br><span class="dim">rsvn@citybeach-huahin.com</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="sub-head">ขับจาก Seamira ไปจุดที่อยู่ในแผน</h3>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>ไปไหน</th><th class="num hl">Seamira</th><th class="num">City Beach</th></tr></thead>
-      <tbody>
-        <tr><td>บลูพอร์ต (ห้าง)</td><td class="num hl">1.4 กม. · 4 นาที</td><td class="num">3.4 กม. · 4 นาที</td></tr>
-        <tr><td>สถานีรถไฟหัวหิน</td><td class="num hl">0.9 กม. · 2 นาที</td><td class="num">0.8 กม. · 2 นาที</td></tr>
-        <tr><td>ตลาดโต้รุ่งหัวหิน</td><td class="num hl">1.7 กม. · 4 นาที</td><td class="num">1.1 กม. · 2 นาที</td></tr>
-        <tr><td>หาดหัวหิน</td><td class="num hl">1.9 กม. · 3 นาที</td><td class="num">2.0 กม. · 2 นาที</td></tr>
-        <tr><td>ร้านเจ๊กเปี๊ยะ</td><td class="num hl">2.4 กม. · 3 นาที</td><td class="num">1.1 กม. · 2 นาที</td></tr>
-        <tr><td>บ้านใกล้วัง (ริมทะเล)</td><td class="num hl">3.5 กม. · 4 นาที</td><td class="num">2.1 กม. · 3 นาที</td></tr>
-        <tr class="hl-row"><td><strong>ตลาดซิเคด้า</strong> <span class="dim">(1 ม.ค.)</span></td><td class="num hl">4.1 กม. · 5 นาที</td><td class="num">4.1 กม. · 4 นาที</td></tr>
-        <tr><td><strong>สุก สุข โภชนา</strong> <span class="dim">(31 ธ.ค.)</span></td><td class="num hl">4.2 กม. · 5 นาที</td><td class="num">2.8 กม. · 3 นาที</td></tr>
-        <tr class="hl-row"><td><strong>แสน สุข สม ซีฟู้ด</strong> <span class="dim">(30 ธ.ค.)</span></td><td class="num hl">4.8 กม. · 7 นาที</td><td class="num">4.8 กม. · 6 นาที</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="dim" style="margin-top:.6rem">ระยะและเวลาคำนวณจากถนนจริง (OSRM/OpenStreetMap) ในสภาพจราจรปกติ · ช่วงปีใหม่เย็นๆ ให้บวกอีก 5–10 นาที · ไกลสุดในแผนคือ 7 นาที แปลว่าทุกมื้อขับไม่ถึง 10 นาที</p>
-
-  <!-- ---- map ---- -->
-  <h3 class="sub-head">อยู่ตรงไหนกันบ้าง</h3>
-  <p class="dim" style="margin:-.4rem 0 .9rem">หมุดแดง = โรงแรม (1 = Seamira ที่เลือก · 2 = City Beach สำรอง) · หมุดเขียว = ร้านอาหารและจุดที่อยู่ในแผน 3 วัน</p>
-  <div id="hotelmap" class="mapbox" role="img" aria-label="แผนที่แสดงตำแหน่งโรงแรมและจุดหมายในแผนเที่ยว"></div>
-  <div class="maplegend">
-    <span class="mlg mlg-hotel">โรงแรม</span>
-    <span class="mlg mlg-spot">ร้านอาหาร / จุดหมาย</span>
-    <span class="mlg mlg-note">ถ้าแผนที่ไม่ขึ้น กดปุ่ม “Google Maps” ในการ์ดโรงแรมได้เลย</span>
-  </div>
-
   <p class="dim">รูปโรงแรมมาจากหน้าโรงแรมบนเว็บจองที่พัก ใช้ประกอบการตัดสินใจเท่านั้น · ข้อมูลลิฟต์ อาหารเช้า เวลาเช็คอิน และเบอร์โทร รวบรวมเมื่อ 22 สิงหาคม 2569 · ราคาปีใหม่เป็นการประมาณการ ต้องยืนยันกับโรงแรม</p>
+</section>
+
+<!-- ============ ROUTES ============ -->
+<section id="route">
+  <div class="sec-head">
+    <p class="eyebrow">เส้นทาง</p>
+    <h2>จากโรงแรมไปแต่ละร้าน ขับยังไง</h2>
+    <p>กดชื่อร้านเพื่อดูเส้นทางขับรถจริงจาก Seamira House · เส้นทางคำนวณจากถนนจริง ไม่ใช่เส้นตรง · ไกลสุดในทริปนี้คือ 7 นาที</p>
+  </div>
+
+  <div class="routebtns" id="routebtns"></div>
+  <div id="hotelmap" class="mapbox" role="img" aria-label="แผนที่แสดงเส้นทางขับรถจากโรงแรมไปร้านอาหารแต่ละร้าน"></div>
+  <div class="maplegend">
+    <span class="mlg mlg-hotel">หมุดดำ = Seamira House (จุดเริ่มต้น)</span>
+    <span class="mlg mlg-spot">หมุดสี = ปลายทาง</span>
+    <span class="mlg mlg-note">กดปุ่ม “ทั้งหมด” เพื่อดูภาพรวม · แตะแผนที่ก่อนแล้วค่อยซูมด้วยนิ้ว</span>
+  </div>
+
+  <div class="table-scroll" style="margin-top:1.2rem">
+    <table>
+      <thead><tr><th>ไปไหน</th><th>เมื่อไหร่</th><th class="num">ระยะ · เวลา</th><th class="lk">นำทาง</th></tr></thead>
+      <tbody>
+        <tr class="hl-row"><td><strong>แสน สุข สม ซีฟู้ด</strong></td><td>30 ธ.ค. · มื้อเย็น 17:00</td><td class="num">4.7 กม. · 7 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5326364,99.9695824&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+        <tr><td><strong>สถานีรถไฟหัวหิน</strong></td><td>31 ธ.ค. · เช้า 10:00</td><td class="num">0.9 กม. · 2 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5646241,99.9551707&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+        <tr class="hl-row"><td><strong>ร้านเจ๊กเปี๊ยะ</strong></td><td>31 ธ.ค. · มื้อเที่ยง 11:15</td><td class="num">2.4 กม. · 3 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5716557,99.9572422&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+        <tr class="hl-row"><td><strong>สุก สุข โภชนา</strong></td><td>31 ธ.ค. · ดินเนอร์ส่งท้ายปี 18:00</td><td class="num">4.2 กม. · 5 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5837177,99.9549514&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+        <tr><td><strong>บลูพอร์ต</strong></td><td>1 ม.ค. · พักช่วงบ่าย 12:30</td><td class="num">1.4 กม. · 4 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5480201,99.9616412&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+        <tr class="hl-row"><td><strong>ตลาดซิเคด้า</strong></td><td>1 ม.ค. · เย็น 16:00</td><td class="num">4.1 กม. · 5 นาที</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5343519,99.9662124&amp;travelmode=driving" target="_blank" rel="noopener">เปิดนำทาง</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="dim" style="margin-top:.6rem">ปุ่ม “เปิดนำทาง” จะเปิด Google Maps พร้อมตั้งต้นทางเป็นโรงแรมและปลายทางเป็นร้านให้เลย กดบนมือถือแล้วขับตามได้ทันที · เวลาเป็นสภาพจราจรปกติ ช่วงปีใหม่ตอนเย็นบวกอีก 5–10 นาที</p>
 </section>
 
 <!-- ============ PLAN ============ -->
@@ -523,7 +538,7 @@ tr.hl-row td{background:var(--red-soft)}
   <div class="sec-head">
     <p class="eyebrow">แผนรายวัน</p>
     <h2>แผน 3 วัน 2 คืน</h2>
-    <p>ไปวันพุธที่ 30 ธ.ค. กลับวันศุกร์ที่ 1 ม.ค. พักที่ Seamira House ทั้ง 2 คืน — วันแรกถึงบ่ายๆ แล้วออกไปกินมื้อเย็นริมทะเล วันที่สองเที่ยวเมืองแล้วส่งท้ายปี วันสุดท้ายเก็บซิเคด้าตอนเย็นก่อนขับกลับ ทุกร้านในแผนมีเบอร์โทรและบอกไว้ว่าต้องจองหรือไม่</p>
+    <p>ทุกร้านในแผนกดดูรูป เมนู เบอร์โทร และเส้นทางได้ที่หัวข้อ <a href="#food">ร้านอาหาร</a> · เส้นทางขับรถจากโรงแรมไปทุกจุดดูได้ที่ <a href="#route">เส้นทาง</a><br><br>ไปวันพุธที่ 30 ธ.ค. กลับวันศุกร์ที่ 1 ม.ค. พักที่ Seamira House ทั้ง 2 คืน — วันแรกถึงบ่ายๆ แล้วออกไปกินมื้อเย็นริมทะเล วันที่สองเที่ยวเมืองแล้วส่งท้ายปี วันสุดท้ายเก็บซิเคด้าตอนเย็นก่อนขับกลับ ทุกร้านในแผนมีเบอร์โทรและบอกไว้ว่าต้องจองหรือไม่</p>
   </div>
 
   <div class="note">
@@ -543,7 +558,7 @@ tr.hl-row td{background:var(--red-soft)}
       <li class="slot"><div class="slot-time">11:00</div><div class="slot-body"><strong>แวะเพชรบุรี ยืดเส้น ซื้อขนมหม้อแกง</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านขนมหม้อแกงริมถนนเพชรเกษมจอดได้หน้าร้าน แวะ 30 นาที ให้แม่ลงเดินยืดขา นั่งรถนานๆ ขาจะบวม</p></div></li>
       <li class="slot"><div class="slot-time">14:30</div><div class="slot-body"><strong>ถึง Seamira House</strong><p>เช็คอิน 15:00 ถ้าถึงก่อนให้ฝากกระเป๋าที่ล็อบบี้แล้วนั่งรอ · <strong>ตอนเช็คอินย้ำอีกครั้งว่าขอห้องชั้น 5 ที่ใกล้ลิฟต์ที่สุด</strong> ถ้าได้ห้องปลายทางเดิน ขอเปลี่ยนตั้งแต่ตอนนั้นเลย อย่ารอให้แม่เดินไปแล้วค่อยบอก</p></div></li>
       <li class="slot"><div class="slot-time">15:30</div><div class="slot-body"><strong>เข้าห้อง นอนพักยาว</strong><p>บ่ายนี้ไม่ต้องออกไปไหน นั่งรถมา 4 ชั่วโมงเหนื่อยกว่าที่คิด ใครอยากลงสระน้ำเกลือก็ลง</p></div></li>
-      <li class="slot"><div class="slot-time">17:00</div><div class="slot-body"><strong>มื้อเย็น — แสน สุข สม ซีฟู้ด</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านอาหารทะเลริมหาดเขาตะเกียบ วิว 180 องศา ร้านโปร่ง โต๊ะห่างกัน มีทั้งโซนริมทะเลและโซนแอร์ นั่งได้นานโดยไม่อึดอัด — ไป 17:00 จะได้เห็นแดดร่มลมตกพอดี ขับจากโรงแรม 4.8 กม. ราว 7 นาที<br><span class="price">~300–500 บาท/คน</span> · เปิด 10:30–21:00 (จ–ศ ครัวปิด 20:30)</p><p><strong>ต้องจอง</strong> — ช่วงปีใหม่ควรจองล่วงหน้า โทร <a href="tel:+66864565356">086 456 5356</a> ขอโต๊ะชั้นล่าง ใกล้ทางเข้า และใกล้ห้องน้ำ</p></div></li>
+      <li class="slot"><div class="slot-time">17:00</div><div class="slot-body"><strong>มื้อเย็น — แสน สุข สม ซีฟู้ด</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านอาหารทะเลริมหาดเขาตะเกียบ วิว 180 องศา ร้านโปร่ง โต๊ะห่างกัน มีทั้งโซนริมทะเลและโซนแอร์ นั่งได้นานโดยไม่อึดอัด — ไป 17:00 จะได้เห็นแดดร่มลมตกพอดี ขับจากโรงแรม 4.8 กม. ราว 7 นาที<br><span class="price">~300–500 บาท/คน</span> · เปิด 10:30–21:00 (จ–ศ ครัวปิด 20:30)</p><p><strong>ต้องจอง</strong> — ช่วงปีใหม่ควรจองล่วงหน้า โทร <a href="tel:+66864565356">086 456 5356</a> ขอโต๊ะชั้นล่าง ใกล้ทางเข้า และใกล้ห้องน้ำ · <a href="#r-sansooksom">ดูรูปร้านและเมนู</a></p></div></li>
       <li class="slot"><div class="slot-time">19:30</div><div class="slot-body"><strong>กลับโรงแรม</strong><p>คืนนี้จบเร็ว เก็บแรงไว้พรุ่งนี้ซึ่งเป็นวันเต็มวันเดียวของทริป</p></div></li>
     </ul>
   </div>
@@ -557,10 +572,10 @@ tr.hl-row td{background:var(--red-soft)}
     <ul class="slots">
       <li class="slot"><div class="slot-time">07:30</div><div class="slot-body"><strong>อาหารเช้าที่โรงแรม</strong><p>รวมในค่าห้องแล้ว ไม่ต้องรีบ นั่งกินยาวๆ</p></div></li>
       <li class="slot"><div class="slot-time">10:00</div><div class="slot-body"><strong>สถานีรถไฟหัวหิน</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>จอดหน้าสถานีได้เลย เดินไม่กี่ก้าวถึงพลับพลาพระมงกุฎเกล้าฯ ที่เป็นจุดถ่ายรูป มีม้านั่งบนชานชาลาเยอะ ใช้เวลา 20–30 นาทีพอ ขับจากโรงแรมแค่ 2 นาที<br><span class="price">ไม่มีค่าเข้า</span></p></div></li>
-      <li class="slot"><div class="slot-time">11:15</div><div class="slot-body"><strong>มื้อเที่ยงเบาๆ — เจ๊กเปี๊ยะ</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านตำนานของหัวหิน เปิดมาตั้งแต่ปี 2488 อาหารตามสั่งรสจัด ซีฟู้ดสด ราคาไม่แพง อยู่ห่างสถานีรถไฟนิดเดียว จอดหน้าร้านได้ — <strong>รอบเช้าปิด 12:15 ต้องไปก่อน 11:30</strong> ไม่งั้นของหมด<br><span class="price">~150–250 บาท/คน</span></p><p><strong>ไม่รับจอง</strong> ต้องไปนั่งรอ แต่โทรถามของก่อนได้ที่ <a href="tel:+6632511289">032 511 289</a> · กินเบาๆ พอ เพราะเย็นนี้เป็นมื้อใหญ่</p></div></li>
+      <li class="slot"><div class="slot-time">11:15</div><div class="slot-body"><strong>มื้อเที่ยงเบาๆ — เจ๊กเปี๊ยะ</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านตำนานของหัวหิน เปิดมาตั้งแต่ปี 2488 อาหารตามสั่งรสจัด ซีฟู้ดสด ราคาไม่แพง อยู่ห่างสถานีรถไฟนิดเดียว จอดหน้าร้านได้ — <strong>รอบเช้าปิด 12:15 ต้องไปก่อน 11:30</strong> ไม่งั้นของหมด<br><span class="price">~150–250 บาท/คน</span></p><p><strong>ไม่รับจอง</strong> ต้องไปนั่งรอ แต่โทรถามของก่อนได้ที่ <a href="tel:+6632511289">032 511 289</a> · กินเบาๆ พอ เพราะเย็นนี้เป็นมื้อใหญ่ · <a href="#r-jekpia">ดูรูปร้านและเมนู</a></p></div></li>
       <li class="slot"><div class="slot-time">13:00</div><div class="slot-body"><strong>กลับโรงแรม นอนพัก</strong><p>บ่ายร้อนที่สุด และคืนนี้จะนอนดึก พักให้เต็มที่</p></div></li>
       <li class="slot"><div class="slot-time">15:30</div><div class="slot-body"><strong>นวดแผนไทย (ทางเลือก)</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>ร้านนวดในหัวหินชั่วโมงละ 300–400 บาท ไปถึงก็นอนได้เลย ไม่ต้องเดิน น่าจะเป็นกิจกรรมที่แม่ชอบที่สุดในทริป ลองหาร้านที่มีนวดเท้าแบบนั่งเก้าอี้ด้วย</p></div></li>
-      <li class="slot"><div class="slot-time">18:00</div><div class="slot-body"><strong>ดินเนอร์ส่งท้ายปี — สุก สุข โภชนา</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>อาหารไทยรสจัดจ้านในบ้านสีขาวใต้ต้นไม้ใหญ่ ถนนแนบเคหาสน์ มีทั้งโซนแอร์และโซนสวน <strong>ที่จอดรถกว้าง</strong> เดินถึงทะเลได้ใน 1 นาทีถ้าอยากออกไปดู เมนูขึ้นชื่อคือแกงส้มพริกนกปลากะพง — เป็นร้านที่นั่งยาวๆ ส่งท้ายปีได้สบาย ขับจากโรงแรม 4.2 กม. ราว 5 นาที<br><span class="price">~300–450 บาท/คน</span> · เปิด 10:30–21:00 (ส–อา ถึง 22:00)</p><p><strong>ต้องจอง</strong> คืน 31 ธ.ค. แน่นแน่นอน โทรล่วงหน้าอย่างน้อย 2 สัปดาห์ — <a href="tel:+66909161415">090 916 1415</a> หรือ <a href="tel:+66619399356">061 939 9356</a> · <strong>ถามด้วยว่าคืนส่งท้ายปีเปิดถึงกี่ทุ่ม และมีเซ็ตพิเศษหรือคิดราคาปกติ</strong></p></div></li>
+      <li class="slot"><div class="slot-time">18:00</div><div class="slot-body"><strong>ดินเนอร์ส่งท้ายปี — สุก สุข โภชนา</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>อาหารไทยรสจัดจ้านในบ้านสีขาวใต้ต้นไม้ใหญ่ ถนนแนบเคหาสน์ มีทั้งโซนแอร์และโซนสวน <strong>ที่จอดรถกว้าง</strong> เดินถึงทะเลได้ใน 1 นาทีถ้าอยากออกไปดู เมนูขึ้นชื่อคือแกงส้มพริกนกปลากะพง — เป็นร้านที่นั่งยาวๆ ส่งท้ายปีได้สบาย ขับจากโรงแรม 4.2 กม. ราว 5 นาที<br><span class="price">~300–450 บาท/คน</span> · เปิด 10:30–21:00 (ส–อา ถึง 22:00)</p><p><strong>ต้องจอง</strong> คืน 31 ธ.ค. แน่นแน่นอน โทรล่วงหน้าอย่างน้อย 2 สัปดาห์ — <a href="tel:+66909161415">090 916 1415</a> หรือ <a href="tel:+66619399356">061 939 9356</a> · <strong>ถามด้วยว่าคืนส่งท้ายปีเปิดถึงกี่ทุ่ม และมีเซ็ตพิเศษหรือคิดราคาปกติ</strong> · <a href="#r-sooksook">ดูรูปร้านและเมนู</a></p></div></li>
       <li class="slot"><div class="slot-time">20:30</div><div class="slot-body"><strong>กลับโรงแรม พักก่อนเที่ยงคืน</strong><p>กลับมานอนพักสัก 2–3 ชั่วโมง ดีกว่าฝืนนั่งรอข้างนอกจนดึก</p></div></li>
       <li class="slot"><div class="slot-time">23:45</div><div class="slot-body"><strong>ดูพลุเคาท์ดาวน์</strong><span class="walk walk-a">เดิน 0–50 ม.</span><p>พลุยิงหน้าหาดแถวอินเตอร์คอนติเนนตัลกับฮิลตันตอนเที่ยงคืน ต่อเนื่องราว 10 นาที<br><strong>อย่าไปเบียดที่หาด</strong> — หาดหัวหินเป็นแนวยาว มองเห็นได้จากหลายจุด ดูจากดาดฟ้าโรงแรม จากระเบียงห้องชั้น 5 หรือขับไปจอดริมถนนเลียบหาดแล้วดูในรถก็ได้ ตอนตีหนึ่งรถออกจากหาดจะติดหนักมาก</p></div></li>
     </ul>
@@ -577,7 +592,7 @@ tr.hl-row td{background:var(--red-soft)}
       <li class="slot"><div class="slot-time">11:00</div><div class="slot-body"><strong>เก็บของ</strong><p>เก็บให้เสร็จก่อนเช็คเอาท์ · <strong>ลองขอ late check-out</strong> ตั้งแต่ตอนเช้า บางที่ให้ถึงบ่ายสองฟรีถ้าห้องไม่เต็ม จะได้มีที่พักผ่อนก่อนไปซิเคด้า</p></div></li>
       <li class="slot"><div class="slot-time">12:00</div><div class="slot-body"><strong>เช็คเอาท์</strong><p>ขนกระเป๋าขึ้นรถให้เรียบร้อย <strong>อย่าทิ้งของมีค่าไว้ในรถที่จอดตากแดด</strong> · ถ้าโรงแรมให้ฝากกระเป๋าไว้ก่อนได้ยิ่งดี ค่อยมารับตอนออกเดินทาง</p></div></li>
       <li class="slot"><div class="slot-time">12:30</div><div class="slot-body"><strong>มื้อเที่ยง + พักช่วงบ่ายที่บลูพอร์ต</strong><span class="walk walk-b">เดิน 50–200 ม.</span><p>ห้างติดแอร์ ห่างโรงแรมแค่ 1.4 กม. ราว 4 นาที — เป็นที่ที่ดีที่สุดสำหรับฆ่าเวลาบ่ายวันสุดท้าย มีร้านอาหารเยอะ ห้องน้ำสะอาด มีที่นั่งพัก ไม่ต้องตากแดด และจอดรถในร่ม พ่อกับแม่นั่งพักได้สบายก่อนไปเดินตลาดตอนเย็น<br><span class="price">~200–350 บาท/คน</span></p><p><em>ถ้าอยากได้ร้านนั่งชิลริมทะเลแทน</em> — <strong>บ้านใกล้วัง</strong> เรือนไทยริมทะเล ถ.แนบเคหาสน์ เปิดราว 10:00–18:00 <strong>ต้องจอง</strong> วันที่ 1 ม.ค. คนแน่นมาก โทร <a href="tel:+6632531260">032 531 260</a> หรือ <a href="tel:+66989104262">098 910 4262</a> ขอโต๊ะชั้นล่าง</p></div></li>
-      <li class="slot"><div class="slot-time">16:00</div><div class="slot-body"><strong>ตลาดซิเคด้า</strong><span class="walk walk-b">เดิน 50–200 ม.</span><p>ห่างจากบลูพอร์ตแค่ 2 กม. <strong>วันศุกร์เป็นวันเปิดปกติ 16:00–23:00</strong> ไปตอนเปิดพอดีจะได้ที่จอดใกล้และตลาดยังไม่แน่น ทางเดินราบทั้งตลาด มีอัฒจันทร์นั่งดูดนตรีสด<br>เคล็ดลับ — <strong>ไม่ต้องเดินให้ทั่ว</strong> จอดรถ ตรงไปโซนอาหาร หาโต๊ะให้พ่อกับแม่นั่งก่อน แล้วให้เราเป็นคนเดินไปซื้อของมาให้<br><span class="price">ไม่มีค่าเข้า · จอดรถ ~50 บาท · ค่ากิน ~200–350 บาท/คน</span></p><p>โทรเช็คช่วงต้นธันวาคมว่าวันปีใหม่เปิดปกติ — <a href="tel:+66996697161">099 669 7161</a></p></div></li>
+      <li class="slot"><div class="slot-time">16:00</div><div class="slot-body"><strong>ตลาดซิเคด้า</strong><span class="walk walk-b">เดิน 50–200 ม.</span><p>ห่างจากบลูพอร์ตแค่ 2 กม. <strong>วันศุกร์เป็นวันเปิดปกติ 16:00–23:00</strong> ไปตอนเปิดพอดีจะได้ที่จอดใกล้และตลาดยังไม่แน่น ทางเดินราบทั้งตลาด มีอัฒจันทร์นั่งดูดนตรีสด<br>เคล็ดลับ — <strong>ไม่ต้องเดินให้ทั่ว</strong> จอดรถ ตรงไปโซนอาหาร หาโต๊ะให้พ่อกับแม่นั่งก่อน แล้วให้เราเป็นคนเดินไปซื้อของมาให้<br><span class="price">ไม่มีค่าเข้า · จอดรถ ~50 บาท · ค่ากิน ~200–350 บาท/คน</span></p><p>โทรเช็คช่วงต้นธันวาคมว่าวันปีใหม่เปิดปกติ — <a href="tel:+66996697161">099 669 7161</a> · <a href="#r-cicada">ดูรูปตลาด</a></p></div></li>
       <li class="slot"><div class="slot-time">18:30</div><div class="slot-body"><strong>ออกเดินทางกลับ</strong><p>ออกจากซิเคด้าตอนหัวค่ำ ถึงกรุงเทพราว 22:00 — ช่วงนี้ถนนโล่งกว่าตอนบ่ายเยอะ · <strong>ถ้าไม่อยากขับดึก</strong> ให้เดินซิเคด้าแค่ชั่วโมงเดียวแล้วออก 17:30 หรือตัดซิเคด้าทิ้งแล้วออกบ่ายสองไปเลย เอาที่พ่อกับแม่ไหว</p></div></li>
     </ul>
     <div class="note">
@@ -590,62 +605,176 @@ tr.hl-row td{background:var(--red-soft)}
 <section id="food">
   <div class="sec-head">
     <p class="eyebrow">ร้านอาหาร</p>
-    <h2>กินที่ไหน ต้องจองไหม โทรเบอร์อะไร</h2>
-    <p>คัดเฉพาะร้านที่มีที่จอดรถของตัวเอง เก้าอี้มีพนักพิง และไม่ต้องขึ้นบันได · ราคาคือค่าเฉลี่ยต่อคนเมื่อสั่งแบ่งกันกิน · ช่องจองบอกไว้แล้วว่าร้านไหนโทรจองได้ ร้านไหนต้องไปนั่งรอเอา</p>
+    <h2>4 ร้านในแผน — รูป เมนู เบอร์โทร เส้นทาง</h2>
+    <p>ทุกร้านมีที่จอดรถของตัวเอง เก้าอี้มีพนักพิง และไม่ต้องขึ้นบันได · กดปุ่ม <strong>นำทาง</strong> ในแต่ละร้านเพื่อเปิด Google Maps จากโรงแรมไปร้านนั้นได้เลย</p>
   </div>
 
   <div class="note note-red">
-    <strong>กติกาการจองช่วงปีใหม่</strong> — ร้านดังในหัวหินคืนวันที่ 30–31 ธ.ค. และวันที่ 1 ม.ค. เต็มเร็วมาก · <strong>2 ร้านที่ต้องโทรจองแน่ๆ คือ แสน สุข สม (คืน 30 ธ.ค.) กับ สุก สุข โภชนา (คืน 31 ธ.ค.)</strong> <strong>โทรจองล่วงหน้าอย่างน้อย 1–2 สัปดาห์</strong> และตอนจองให้บอก 3 อย่างนี้เสมอ: มากัน 3 คน · ขอโต๊ะชั้นล่างไม่ต้องขึ้นบันได · ขอใกล้ทางเข้าและใกล้ห้องน้ำ · ร้านเล็กหลายร้านรับจองทางโทรศัพท์เท่านั้น ไม่มีระบบจองออนไลน์
+    <strong>2 ร้านที่ต้องโทรจองแน่ๆ</strong> — <strong>แสน สุข สม</strong> (คืน 30 ธ.ค.) กับ <strong>สุก สุข โภชนา</strong> (ดินเนอร์ส่งท้ายปี 31 ธ.ค.) · โทรล่วงหน้าอย่างน้อย 2 สัปดาห์ และตอนจองบอก 3 อย่างนี้เสมอ: มากัน 3 คน · ขอโต๊ะชั้นล่างไม่ต้องขึ้นบันได · ขอใกล้ทางเข้าและใกล้ห้องน้ำ
   </div>
 
-  <div class="grid g2" style="margin-bottom:1.5rem">
-    <article class="card">
-      <div class="card-img"><img src="images/seafood.jpg" alt="ปลากะพงนึ่งซีอิ๊วเสิร์ฟร้อนๆ"></div>
-      <div class="card-body">
-        <span class="tag tag-sea">มื้อเย็น 30 ธ.ค.</span>
-        <h3>แสน สุข สม ซีฟู้ด</h3>
-        <p>ร้านอาหารทะเลริมหาดเขาตะเกียบ วิวกว้าง 180 องศา ร้านโปร่ง โต๊ะไม่แน่น มีทั้งโซนริมทะเลและโซนแอร์ นั่งได้นานโดยไม่อึดอัด เหมาะพาผู้ใหญ่มานั่งยาวๆ ที่สุดในลิสต์นี้ พาสัตว์เลี้ยงเข้าได้ด้วย</p>
-        <ul class="facts">
-          <li><b>เมนูเด็ด</b><span>ข้าวผัดแสนสุข (หมึกดำ) ต้มยำกุ้งแม่น้ำน้ำมะพร้าว หมึกผัดสับปะรด</span></li>
-          <li><b>เวลา</b><span>10:30–21:00 (ส–อา ถึง 22:00) · ครัวปิดก่อน 30 นาที</span></li>
-          <li><b>จอง</b><span>ควรจอง ช่วงปีใหม่เต็มเร็ว</span></li>
-          <li><b>ราคา</b><span class="price">~300–500 บาท/คน</span></li>
-        </ul>
-        <div class="links"><a href="tel:+66864565356">โทร 086 456 5356</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B9%81%E0%B8%AA%E0%B8%99%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%AA%E0%B8%A1%20%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://sansooksomseafood.com/" target="_blank" rel="noopener">เว็บร้าน</a></div>
+  <!-- ---- 1. แสน สุข สม ---- -->
+  <article class="rest" id="r-sansooksom">
+    <div class="rest-head">
+      <span class="rest-when">30 ธ.ค. · มื้อเย็น 17:00</span>
+      <h3>แสน สุข สม ซีฟู้ด</h3>
+      <span class="tag tag-sea">ริมทะเลเขาตะเกียบ</span>
+    </div>
+    <div class="biggal">
+      <div class="biggal-main"><img id="img-ss" src="images/food/sansooksom-1.jpg" alt="ห้องอาหารโปร่งของแสน สุข สม ซีฟู้ด มองเห็นทะเลผ่านกระจกบานใหญ่"></div>
+      <p class="biggal-cap" id="cap-ss"><b>โซนในร้าน</b> — เพดานสูง โคมไม้ไผ่ กระจกบานใหญ่มองเห็นทะเล โต๊ะห่างกัน เก้าอี้มีพนักพิง เหมาะนั่งยาวๆ</p>
+      <div class="biggal-strip">
+        <button type="button" class="thumb is-on" data-target="img-ss" data-cap="cap-ss" data-src="images/food/sansooksom-1.jpg" data-text="&lt;b&gt;โซนในร้าน&lt;/b&gt; — เพดานสูง โคมไม้ไผ่ กระจกบานใหญ่มองเห็นทะเล โต๊ะห่างกัน เก้าอี้มีพนักพิง เหมาะนั่งยาวๆ"><img src="images/food/sansooksom-1.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-ss" data-cap="cap-ss" data-src="images/food/sansooksom-2.jpg" data-text="&lt;b&gt;ทางเข้าร้าน&lt;/b&gt; — พื้นเรียบ ไม่มีบันได จอดรถแล้วเดินเข้าได้เลย ลานจอดอยู่ติดหน้าร้าน"><img src="images/food/sansooksom-2.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-ss" data-cap="cap-ss" data-src="images/food/sansooksom-3.jpg" data-text="&lt;b&gt;ต้มยำกุ้ง&lt;/b&gt; — น้ำข้นรสจัด กุ้งตัวใหญ่ · สั่งแบบไม่เผ็ดจัดได้ บอกตอนสั่งเลย"><img src="images/food/sansooksom-3.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-ss" data-cap="cap-ss" data-src="images/food/sansooksom-4.jpg" data-text="&lt;b&gt;ปลากะพงนึ่งซีอิ๊ว&lt;/b&gt; — เนื้อนุ่ม ไม่เผ็ด เมนูที่พ่อกับแม่กินง่ายที่สุดในร้าน"><img src="images/food/sansooksom-4.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-ss" data-cap="cap-ss" data-src="images/food/sansooksom-5.jpg" data-text="&lt;b&gt;ไข่เจียวปู&lt;/b&gt; — เนื้อปูแน่น ไม่ต้องแกะเปลือกเอง เหมาะกับผู้ใหญ่มาก"><img src="images/food/sansooksom-5.jpg" alt="" loading="lazy"></button>
       </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="images/friedrice.jpg" alt="ข้าวผัดทะเลจานร้อน"></div>
-      <div class="card-body">
-        <span class="tag tag-red">มื้อเที่ยง 31 ธ.ค. · ไม่รับจอง</span>
-        <h3>เจ๊กเปี๊ยะ</h3>
-        <p>ร้านตำนานของหัวหิน เปิดมาตั้งแต่ปี 2488 จนชื่อร้านกลายเป็นชื่อสี่แยก อาหารตามสั่งรสจัด ซีฟู้ดสด ปริมาณเยอะคุ้มราคา คนท้องถิ่นกินกันเป็นประจำ อยู่ซอยหัวหิน 57 จอดหน้าร้านได้ ห่าง City Beach แค่ 2 นาที</p>
-        <ul class="facts">
-          <li><b>เมนูเด็ด</b><span>จิ้มจุ่มทะเล ผัดฉ่าทะเล หมูสะเต๊ะ ข้าวผัดปู กาแฟโบราณ</span></li>
-          <li><b>เวลา</b><span>06:15–12:15 และ 17:00–19:30 (นั่งได้ถึง 20:00)</span></li>
-          <li><b>จอง</b><span>ไม่รับจอง ต้องไปนั่งรอ แต่โทรถามของก่อนได้</span></li>
-          <li><b>ราคา</b><span class="price">~150–250 บาท/คน</span></li>
-        </ul>
-        <div class="links"><a href="tel:+6632511289">โทร 032 511 289</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%88%E0%B9%8A%E0%B8%81%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B8%B0%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">แผนที่ + รูป</a><a href="https://www.wongnai.com/restaurants?q=%E0%B9%80%E0%B8%88%E0%B9%8A%E0%B8%81%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B8%B0%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">รีวิว Wongnai</a></div>
-        <p style="color:var(--red);font-size:.88rem"><strong>ระวัง</strong> เปิดแค่ 2 ช่วงสั้นๆ และของหมดเร็ว ไปก่อนเวลาปิดอย่างน้อย 1 ชั่วโมง</p>
+    </div>
+    <div class="rest-body">
+      <p>ร้านอาหารทะเลริมหาดเขาตะเกียบ วิวกว้าง 180 องศา ร้านโปร่ง โต๊ะไม่แน่น มีทั้งโซนริมทะเลและโซนแอร์ ไป 17:00 จะได้เห็นแดดร่มลมตกพอดี เป็นร้านที่นั่งได้นานที่สุดในลิสต์นี้ พาสัตว์เลี้ยงเข้าได้ด้วย</p>
+      <ul class="rinfo">
+        <li><b>ที่อยู่</b><span>93, 59 ซ.หมู่บ้านหนองแก (หัวถนน 23) ต.หนองแก อ.หัวหิน</span></li>
+        <li><b>จากโรงแรม</b><span>4.7 กม. · ขับ 7 นาที</span></li>
+        <li><b>เวลาเปิด</b><span>10:30–21:00 ทุกวัน (ส–อา ถึง 22:00) · ครัวปิดก่อน 30 นาที</span></li>
+        <li><b>ราคา</b><span class="price">~300–500 บาท/คน</span></li>
+        <li><b>เมนูเด็ด</b><span>ข้าวผัดแสนสุข (หมึกดำ) · ต้มยำกุ้งแม่น้ำน้ำมะพร้าว · ปลากะพงนึ่งซีอิ๊ว · ไข่เจียวปู · หอยนางรมสด</span></li>
+        <li><b>เบอร์โทร</b><span><a href="tel:+66864565356">086 456 5356</a></span></li>
+      </ul>
+      <p class="rbook"><strong>ต้องจอง</strong> — ช่วงปีใหม่โต๊ะริมทะเลเต็มเร็วมาก โทรจองล่วงหน้าอย่างน้อย 2 สัปดาห์ ขอโต๊ะชั้นล่าง ใกล้ทางเข้า และใกล้ห้องน้ำ ถ้าอยากได้วิวพระอาทิตย์ตกให้ระบุว่าขอโซนริมทะเล</p>
+      <div class="ract">
+        <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5326364,99.9695824&amp;travelmode=driving" target="_blank" rel="noopener">นำทางจากโรงแรม</a>
+        <a href="tel:+66864565356">โทรจอง 086 456 5356</a>
+        <a href="#route" class="routelink" data-route="sansooksom">ดูเส้นทางบนแผนที่</a>
+        <a href="https://sansooksomseafood.com/" target="_blank" rel="noopener">เว็บร้าน</a>
       </div>
-    </article>
-  </div>
+    </div>
+  </article>
 
-  <h3 class="sub-head">ตารางร้าน — เบอร์โทรและการจอง</h3>
+  <!-- ---- 2. เจ๊กเปี๊ยะ ---- -->
+  <article class="rest" id="r-jekpia">
+    <div class="rest-head">
+      <span class="rest-when">31 ธ.ค. · มื้อเที่ยง 11:15</span>
+      <h3>ร้านเจ๊กเปี๊ยะ</h3>
+      <span class="tag tag-red">ไม่รับจอง</span>
+    </div>
+    <div class="biggal">
+      <div class="biggal-main"><img id="img-jek" src="images/food/jekpia-1.jpg" alt="อาคารไม้เก่าของร้านเจ๊กเปี๊ยะริมถนน มีคนนั่งกินเต็มร้าน"></div>
+      <p class="biggal-cap" id="cap-jek"><b>ตัวร้าน</b> — เรือนไม้เก่าริมถนนตรงสี่แยกเจ๊กเปี๊ยะ เปิดมาตั้งแต่ปี 2488 จอดหน้าร้านได้ พื้นเรียบ ไม่มีบันได</p>
+      <div class="biggal-strip">
+        <button type="button" class="thumb is-on" data-target="img-jek" data-cap="cap-jek" data-src="images/food/jekpia-1.jpg" data-text="&lt;b&gt;ตัวร้าน&lt;/b&gt; — เรือนไม้เก่าริมถนนตรงสี่แยกเจ๊กเปี๊ยะ เปิดมาตั้งแต่ปี 2488 จอดหน้าร้านได้ พื้นเรียบ ไม่มีบันได"><img src="images/food/jekpia-1.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-jek" data-cap="cap-jek" data-src="images/food/jekpia-2.jpg" data-text="&lt;b&gt;ในร้าน&lt;/b&gt; — โต๊ะไม้เก้าอี้ไม้แบบเดิม พัดลมเพดาน โปร่ง ไม่ใช่ห้องแอร์ · ช่วงพีคคนแน่น ควรไปก่อนเวลา"><img src="images/food/jekpia-2.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-jek" data-cap="cap-jek" data-src="images/food/jekpia-3.jpg" data-text="&lt;b&gt;หมูสะเต๊ะ&lt;/b&gt; — เมนูขึ้นชื่อที่สุดของร้าน ย่างสดหน้าร้าน เสิร์ฟกับน้ำจิ้มถั่วและอาจาด"><img src="images/food/jekpia-3.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-jek" data-cap="cap-jek" data-src="images/food/jekpia-4.jpg" data-text="&lt;b&gt;จิ้มจุ่มหม้อดินกับผัดผัก&lt;/b&gt; — น้ำซุปร้อนในหม้อดิน สั่งแบ่งกันกินได้ ราคาไม่แพง"><img src="images/food/jekpia-4.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-jek" data-cap="cap-jek" data-src="images/food/jekpia-5.jpg" data-text="&lt;b&gt;ชุดข้าวต้ม–กาแฟโบราณ&lt;/b&gt; — ถ้าไปรอบเช้าจะมีเมนูข้าวต้มกับกาแฟโบราณแบบดั้งเดิมด้วย"><img src="images/food/jekpia-5.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="rest-body">
+      <p>ร้านตำนานของหัวหิน เปิดมาตั้งแต่ปี 2488 จนชื่อร้านกลายเป็นชื่อสี่แยก อาหารตามสั่งรสจัด ซีฟู้ดสด ปริมาณเยอะคุ้มราคา คนท้องถิ่นกินกันเป็นประจำ อยู่ห่างสถานีรถไฟนิดเดียว ทำให้ต่อจากจุดถ่ายรูปตอนเช้ามาที่นี่ได้พอดี</p>
+      <ul class="rinfo">
+        <li><b>ที่อยู่</b><span>ซ.หัวหิน 57 ถ.แนบเคหาสน์ (สี่แยกเจ๊กเปี๊ยะ) อ.หัวหิน</span></li>
+        <li><b>จากโรงแรม</b><span>2.4 กม. · ขับ 3 นาที</span></li>
+        <li><b>เวลาเปิด</b><span>06:15–12:15 และ 17:00–19:30 (นั่งได้ถึง 20:00)</span></li>
+        <li><b>ราคา</b><span class="price">~150–250 บาท/คน</span></li>
+        <li><b>เมนูเด็ด</b><span>หมูสะเต๊ะ · จิ้มจุ่มทะเล · ผัดฉ่าทะเล · ข้าวผัดปู · กาแฟโบราณ</span></li>
+        <li><b>เบอร์โทร</b><span><a href="tel:+6632511289">032 511 289</a></span></li>
+      </ul>
+      <p class="rbook"><strong>ไม่รับจอง</strong> — ต้องไปนั่งรอเอา แต่โทรถามก่อนได้ว่าของยังมีไหม · <strong>รอบเช้าปิด 12:15 ต้องถึงก่อน 11:30</strong> ไม่งั้นเมนูดังหมดก่อน · กินเบาๆ พอ เพราะเย็นนี้เป็นดินเนอร์ส่งท้ายปี</p>
+      <div class="ract">
+        <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5716557,99.9572422&amp;travelmode=driving" target="_blank" rel="noopener">นำทางจากโรงแรม</a>
+        <a href="tel:+6632511289">โทรถาม 032 511 289</a>
+        <a href="#route" class="routelink" data-route="jekpia">ดูเส้นทางบนแผนที่</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%88%E0%B9%8A%E0%B8%81%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B8%B0%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">รีวิวบน Maps</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 3. สุก สุข โภชนา ---- -->
+  <article class="rest" id="r-sooksook">
+    <div class="rest-head">
+      <span class="rest-when">31 ธ.ค. · ดินเนอร์ส่งท้ายปี 18:00</span>
+      <h3>สุก สุข โภชนา</h3>
+      <span class="tag tag-sea">มื้อใหญ่ของทริป</span>
+    </div>
+    <div class="biggal">
+      <div class="biggal-main"><img id="img-sk" src="images/food/sooksook-1.jpg" alt="ตัวร้านสุก สุข โภชนา เป็นบ้านสีขาวมีสนามหญ้าและโต๊ะไม้ในสวน"></div>
+      <p class="biggal-cap" id="cap-sk"><b>ตัวร้าน</b> — บ้านสีขาวใต้ต้นไม้ใหญ่ มีสนามหญ้าและโต๊ะในสวน ที่จอดรถกว้าง เดินจากรถถึงโต๊ะไม่ไกล</p>
+      <div class="biggal-strip">
+        <button type="button" class="thumb is-on" data-target="img-sk" data-cap="cap-sk" data-src="images/food/sooksook-1.jpg" data-text="&lt;b&gt;ตัวร้าน&lt;/b&gt; — บ้านสีขาวใต้ต้นไม้ใหญ่ มีสนามหญ้าและโต๊ะในสวน ที่จอดรถกว้าง เดินจากรถถึงโต๊ะไม่ไกล"><img src="images/food/sooksook-1.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-sk" data-cap="cap-sk" data-src="images/food/sooksook-2.jpg" data-text="&lt;b&gt;โซนในร้าน&lt;/b&gt; — มีโซนแอร์และโซนระเบียงมีหลังคา เก้าอี้บุนวม โต๊ะไม่ชิดกัน · ขอโต๊ะโซนแอร์ไว้ก่อน"><img src="images/food/sooksook-2.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-sk" data-cap="cap-sk" data-src="images/food/sooksook-3.jpg" data-text="&lt;b&gt;แกงส้มพริกนกปลากะพง&lt;/b&gt; — เมนูขึ้นชื่อของร้าน รสจัด สั่งแบบเผ็ดน้อยได้"><img src="images/food/sooksook-3.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-sk" data-cap="cap-sk" data-src="images/food/sooksook-4.jpg" data-text="&lt;b&gt;กุ้งอบวุ้นเส้นหม้อดิน&lt;/b&gt; — กุ้งตัวใหญ่แกะเปลือกให้แล้ว กินง่าย เหมาะกับผู้ใหญ่"><img src="images/food/sooksook-4.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-sk" data-cap="cap-sk" data-src="images/food/sooksook-5.jpg" data-text="&lt;b&gt;ข้าวผัดของร้าน&lt;/b&gt; — จานกลางที่สั่งแบ่งกันกินได้ ไม่เผ็ด สั่งคู่กับแกงส้มลงตัว"><img src="images/food/sooksook-5.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="rest-body">
+      <p>อาหารไทยรสจัดจ้านในบ้านสีขาวใต้ต้นไม้ใหญ่ บนถนนแนบเคหาสน์ มีทั้งโซนแอร์และโซนสวน ที่จอดรถกว้าง เดินถึงทะเลได้ใน 1 นาทีถ้าอยากออกไปดู เป็นร้านที่นั่งยาวๆ ส่งท้ายปีได้สบายที่สุดในลิสต์นี้ และพาสัตว์เลี้ยงเข้าได้</p>
+      <ul class="rinfo">
+        <li><b>ที่อยู่</b><span>4/6 ซ.หัวหิน 45 ถ.แนบเคหาสน์ ต.หัวหิน อ.หัวหิน 77110</span></li>
+        <li><b>จากโรงแรม</b><span>4.2 กม. · ขับ 5 นาที</span></li>
+        <li><b>เวลาเปิด</b><span>จ–ศ 10:30–21:00 · ส–อา 10:30–22:00</span></li>
+        <li><b>ราคา</b><span class="price">~300–450 บาท/คน</span></li>
+        <li><b>เมนูเด็ด</b><span>แกงส้มพริกนกปลากะพง · กุ้งอบวุ้นเส้น · หมูสามชั้นคั่วพริกเกลือ · ข้าวผัด · หอยแมลงภู่นึ่ง</span></li>
+        <li><b>เบอร์โทร</b><span><a href="tel:+66909161415">090 916 1415</a> · <a href="tel:+66619399356">061 939 9356</a></span></li>
+      </ul>
+      <p class="rbook"><strong>ต้องจอง</strong> — คืน 31 ธ.ค. แน่นแน่นอน โทรล่วงหน้าอย่างน้อย 2 สัปดาห์ ขอโต๊ะโซนแอร์ ชั้นล่าง · <strong>ถามด้วยว่าคืนส่งท้ายปีเปิดถึงกี่ทุ่ม และคิดราคาปกติหรือมีเซ็ตพิเศษ</strong> เพราะร้านดังหลายที่ปรับเป็นเซ็ตราคาเดียวคืนนั้น</p>
+      <div class="ract">
+        <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5837177,99.9549514&amp;travelmode=driving" target="_blank" rel="noopener">นำทางจากโรงแรม</a>
+        <a href="tel:+66909161415">โทรจอง 090 916 1415</a>
+        <a href="#route" class="routelink" data-route="sooksook">ดูเส้นทางบนแผนที่</a>
+        <a href="https://sooksookpochana.com/" target="_blank" rel="noopener">เว็บร้าน</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 4. ซิเคด้า ---- -->
+  <article class="rest" id="r-cicada">
+    <div class="rest-head">
+      <span class="rest-when">1 ม.ค. · เย็น 16:00</span>
+      <h3>ตลาดซิเคด้า</h3>
+      <span class="tag tag-ochre">มื้อสุดท้ายก่อนกลับ</span>
+    </div>
+    <div class="biggal">
+      <div class="biggal-main"><img id="img-cic" src="images/food/cicada-1.jpg" alt="ทางเดินในตลาดซิเคด้าใต้ร่มไม้ มีร้านค้าสองข้างทาง"></div>
+      <p class="biggal-cap" id="cap-cic"><b>ทางเดินหลัก</b> — พื้นราบตลอด ใต้ร่มไม้ ไม่มีบันได เข็นรถเข็นได้สบาย</p>
+      <div class="biggal-strip">
+        <button type="button" class="thumb is-on" data-target="img-cic" data-cap="cap-cic" data-src="images/food/cicada-1.jpg" data-text="&lt;b&gt;ทางเดินหลัก&lt;/b&gt; — พื้นราบตลอด ใต้ร่มไม้ ไม่มีบันได เข็นรถเข็นได้สบาย"><img src="images/food/cicada-1.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-cic" data-cap="cap-cic" data-src="images/food/cicada-2.jpg" data-text="&lt;b&gt;โซนอาหาร&lt;/b&gt; — อาคารเปิดโล่ง มีโต๊ะนั่งเยอะ · แผนคือหาโต๊ะให้พ่อแม่นั่งก่อน แล้วเราเดินไปซื้อมาให้"><img src="images/food/cicada-2.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-cic" data-cap="cap-cic" data-src="images/food/cicada-3.jpg" data-text="&lt;b&gt;ดนตรีสด&lt;/b&gt; — มีเวทีและอัฒจันทร์ให้นั่งดู เป็นจุดที่นั่งพักได้นานโดยไม่ต้องเดิน"><img src="images/food/cicada-3.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-cic" data-cap="cap-cic" data-src="images/food/cicada-4.jpg" data-text="&lt;b&gt;โซนงานคราฟต์&lt;/b&gt; — งานทำมือ ของฝาก ของตกแต่ง เดินดูเล่นได้ถ้ายังมีแรง"><img src="images/food/cicada-4.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="thumb" data-target="img-cic" data-cap="cap-cic" data-src="images/food/cicada-5.jpg" data-text="&lt;b&gt;ของกินในตลาด&lt;/b&gt; — ร้านสตรีทฟู้ดทำสดหน้าร้าน ราคาไม่แพง มีทั้งคาวและหวาน"><img src="images/food/cicada-5.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="rest-body">
+      <p>ตลาดงานคราฟต์กลางดงต้นไม้ที่เขาตะเกียบ มีโซนอาหาร โซนงานทำมือ และเวทีดนตรีสด ทางเดินราบทั้งตลาด <strong>1 ม.ค. 2570 ตรงกับวันศุกร์ ซึ่งเป็นวันเปิดปกติ</strong> ไปตอนเปิด 16:00 จะได้ที่จอดใกล้และตลาดยังไม่แน่น</p>
+      <ul class="rinfo">
+        <li><b>ที่อยู่</b><span>83/159 ซ.หัวถนน 21 ต.หนองแก อ.หัวหิน 77110</span></li>
+        <li><b>จากโรงแรม</b><span>4.1 กม. · ขับ 5 นาที (จากบลูพอร์ตอีก 2 กม.)</span></li>
+        <li><b>เวลาเปิด</b><span>ศุกร์–เสาร์ 16:00–23:00 · อาทิตย์ 16:00–22:00 · <strong>จันทร์–พฤหัสปิด</strong></span></li>
+        <li><b>ราคา</b><span class="price">เข้าฟรี · จอดรถ ~50 บาท · ค่ากิน ~200–350 บาท/คน</span></li>
+        <li><b>ของเด็ด</b><span>สตรีทฟู้ดทำสด · ของหวาน · งานคราฟต์และของฝากทำมือ · ดนตรีสดตอนค่ำ</span></li>
+        <li><b>เบอร์โทร</b><span><a href="tel:+66996697161">099 669 7161</a></span></li>
+      </ul>
+      <p class="rbook ok"><strong>จองไม่ได้</strong> — เป็นตลาด เดินเข้าได้เลย · <strong>โทรเช็คสักครั้งช่วงต้นธันวาคม</strong>ว่าวันปีใหม่เปิดตามปกติไหม · เคล็ดลับ: ไม่ต้องเดินให้ทั่วตลาด จอดรถ ตรงไปโซนอาหาร หาโต๊ะให้พ่อกับแม่นั่งก่อน แล้วเราเป็นคนเดินไปซื้อของมาให้</p>
+      <div class="ract">
+        <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5343519,99.9662124&amp;travelmode=driving" target="_blank" rel="noopener">นำทางจากโรงแรม</a>
+        <a href="tel:+66996697161">โทรเช็ค 099 669 7161</a>
+        <a href="#route" class="routelink" data-route="cicada">ดูเส้นทางบนแผนที่</a>
+        <a href="https://www.cicadamarket.com/" target="_blank" rel="noopener">เว็บตลาด</a>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="sub-head">ร้านสำรอง ถ้าวันไหนเปลี่ยนใจ</h3>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>ร้าน</th><th>แนว / เมนูแนะนำ</th><th>เวลาเปิด</th><th>ต้องจองไหม</th><th class="lk">เบอร์โทร</th><th class="num">ราคา/คน</th></tr></thead>
+      <thead><tr><th>ร้าน</th><th>แนว / เมนูแนะนำ</th><th>เวลาเปิด</th><th>ต้องจองไหม</th><th class="lk">เบอร์ / นำทาง</th><th class="num">ราคา/คน</th></tr></thead>
       <tbody>
-        <tr class="hl-row"><td><strong>แสน สุข สม ซีฟู้ด</strong><br><span class="dim">เขาตะเกียบ · มื้อเย็น 30 ธ.ค.</span></td><td>ซีฟู้ดริมทะเล · ข้าวผัดหมึกดำ ต้มยำกุ้งแม่น้ำ</td><td>10:30–21:00<br>ส–อา ถึง 22:00</td><td><strong>ควรจอง</strong> โดยเฉพาะโต๊ะริมทะเล</td><td class="lk"><a href="tel:+66864565356">086 456 5356</a></td><td class="num">300–500</td></tr>
-        <tr class="hl-row"><td><strong>สุก สุข โภชนา</strong><br><span class="dim">ซ.หัวหิน 45 · ดินเนอร์ส่งท้ายปี 31 ธ.ค.</span></td><td>ไทยรสจัด · แกงส้มพริกนกปลากะพง กุ้งผัด</td><td>10:30–21:00<br>ส–อา ถึง 22:00</td><td><strong>ต้องจอง</strong> คืน 31 ธ.ค. แน่นแน่นอน</td><td class="lk"><a href="tel:+66909161415">090 916 1415</a><br><a href="tel:+66619399356">061 939 9356</a></td><td class="num">300–450</td></tr>
-        <tr class="hl-row"><td><strong>บ้านใกล้วัง</strong><br><span class="dim">ถ.แนบเคหาสน์ · ตัวเลือกมื้อเที่ยง 1 ม.ค.</span></td><td>ไทยเรือนไม้ริมทะเล · ปลาห่อมะพร้าวแกง โรตีแกงเขียวหวาน</td><td>ราว 10:00–18:00<br><span class="dim">โทรเช็ควันปีใหม่</span></td><td><strong>ต้องจอง</strong> วันที่ 1 ม.ค. แน่นมาก</td><td class="lk"><a href="tel:+6632531260">032 531 260</a><br><a href="tel:+66989104262">098 910 4262</a></td><td class="num">300–450</td></tr>
-        <tr><td><strong>เจ๊กเปี๊ยะ</strong><br><span class="dim">ซ.หัวหิน 57 · มื้อเที่ยง 31 ธ.ค.</span></td><td>ตามสั่ง/ซีฟู้ดตำนาน · จิ้มจุ่มทะเล ผัดฉ่า หมูสะเต๊ะ</td><td>06:15–12:15<br>17:00–19:30</td><td><strong>ไม่รับจอง</strong> ไปนั่งรอ โทรถามของก่อนได้</td><td class="lk"><a href="tel:+6632511289">032 511 289</a></td><td class="num">150–250</td></tr>
-        <tr><td><strong>อ่าวตะเกียบ ซีฟู้ด</strong><br><span class="dim">เขาตะเกียบ</span></td><td>ซีฟู้ดริมหาด · ข้าวผัดปู แกงไข่ปลาหมึก</td><td>10:30–21:00<br>ส–อา ถึง 22:00</td><td>ควรจอง ถ้าอยากได้โต๊ะริมทะเล</td><td class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%95%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%9A%20%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">ดูเบอร์ในแผนที่</a></td><td class="num">300–450</td></tr>
-        <tr><td><strong>ครัวป้าแจ่ว</strong><br><span class="dim">กลางเมือง</span></td><td>อาหารบ้านๆ ราคาถูก · ข้าวปลากระเทียม ผัดเส้นจันท์</td><td>11:00–21:00</td><td>ไม่ต้องจอง ร้านโต๊ะเยอะ</td><td class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A7%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">ดูเบอร์ในแผนที่</a></td><td class="num">150–250</td></tr>
-        <tr><td><strong>ตลาดโต้รุ่งหัวหิน</strong><br><span class="dim">ถ.เดชานุชิต · ตัวเลือกสำรอง</span></td><td>ซีฟู้ดย่าง อาหารจานเดียว ของหวาน</td><td>ราว 17:00–24:00<br><strong>เปิดทุกวัน</strong></td><td>จองไม่ได้ ไปนั่งโต๊ะว่าง — ไปก่อน 19:00 จะได้โต๊ะดี</td><td class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%82%E0%B8%95%E0%B9%89%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">แผนที่</a></td><td class="num">200–350</td></tr>
-        <tr><td><strong>ตลาดซิเคด้า</strong><br><span class="dim">เขาตะเกียบ · เย็น 1 ม.ค.</span></td><td>โซนอาหารในตลาดงานคราฟต์ มีดนตรีสด</td><td>ศ–อา 16:00–23:00<br><strong>1 ม.ค. ตรงวันศุกร์ = เปิดปกติ</strong></td><td>จองไม่ได้ · จอดรถ ~50 บาท</td><td class="lk"><a href="tel:+66996697161">099 669 7161</a></td><td class="num">200–350</td></tr>
+        <tr><td><strong>บ้านใกล้วัง</strong><br><span class="dim">ถ.แนบเคหาสน์ · 3.5 กม.</span></td><td>ไทยเรือนไม้ริมทะเล · ปลาห่อมะพร้าวแกง โรตีแกงเขียวหวาน</td><td>ราว 10:00–18:00<br><span class="dim">โทรเช็ควันปีใหม่</span></td><td><strong>ต้องจอง</strong> วันที่ 1 ม.ค. แน่นมาก</td><td class="lk"><a href="tel:+6632531260">032 531 260</a><br><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5817406,99.9557863&amp;travelmode=driving" target="_blank" rel="noopener">นำทาง</a></td><td class="num">300–450</td></tr>
+        <tr><td><strong>ตลาดโต้รุ่งหัวหิน</strong><br><span class="dim">ถ.เดชานุชิต · 1.7 กม.</span></td><td>ซีฟู้ดย่าง อาหารจานเดียว ของหวาน</td><td>ราว 17:00–24:00<br><strong>เปิดทุกวัน</strong></td><td>จองไม่ได้ · ไปก่อน 19:00 จะได้โต๊ะดี</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5710176,99.9552465&amp;travelmode=driving" target="_blank" rel="noopener">นำทาง</a></td><td class="num">200–350</td></tr>
+        <tr><td><strong>บลูพอร์ต</strong><br><span class="dim">ห้างติดแอร์ · 1.4 กม.</span></td><td>ศูนย์อาหารและร้านในห้าง · หลบร้อน มีที่นั่งพักเยอะ</td><td>10:00–21:00 ทุกวัน</td><td>ไม่ต้องจอง</td><td class="lk"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=12.557429,99.956649&amp;destination=12.5480201,99.9616412&amp;travelmode=driving" target="_blank" rel="noopener">นำทาง</a></td><td class="num">200–350</td></tr>
+        <tr><td><strong>อ่าวตะเกียบ ซีฟู้ด</strong><br><span class="dim">เขาตะเกียบ</span></td><td>ซีฟู้ดริมหาด · ข้าวผัดปู แกงไข่ปลาหมึก</td><td>10:30–21:00<br>ส–อา ถึง 22:00</td><td>ควรจอง ถ้าอยากได้โต๊ะริมทะเล</td><td class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%95%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%9A%20%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">ดูใน Maps</a></td><td class="num">300–450</td></tr>
+        <tr><td><strong>ครัวป้าแจ่ว</strong><br><span class="dim">กลางเมือง</span></td><td>อาหารบ้านๆ ราคาถูก · ข้าวปลากระเทียม ผัดเส้นจันท์</td><td>11:00–21:00</td><td>ไม่ต้องจอง ร้านโต๊ะเยอะ</td><td class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A7%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">ดูใน Maps</a></td><td class="num">150–250</td></tr>
       </tbody>
     </table>
   </div>
@@ -730,7 +859,7 @@ tr.hl-row td{background:var(--red-soft)}
           <li><b>จอดรถ</b><span class="price">~50 บาท</span></li>
         </ul>
         <div class="links"><a href="tel:+66996697161">โทร 099 669 7161</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cicada%20Market%20%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">แผนที่ + รูป</a></div>
-        <p style="color:var(--sea);font-size:.88rem"><strong>อยู่ในแผนเย็นวันที่ 1 ม.ค. 2570</strong> ซึ่งตรงกับวันศุกร์ = วันเปิดปกติของตลาด ไปตอน 16:00 จะได้ที่จอดใกล้</p>
+        <p style="color:var(--sea);font-size:.88rem"><strong>อยู่ในแผนเย็นวันที่ 1 ม.ค. 2570</strong> ซึ่งตรงกับวันศุกร์ = วันเปิดปกติ · <a href="#r-cicada">ดูรูปและรายละเอียดเต็ม</a></p>
       </div>
     </article>
 
@@ -847,7 +976,7 @@ tr.hl-row td{background:var(--red-soft)}
 
   <div class="note">
     <strong>ตัดสั้นเหลือ 3 วัน 2 คืน ประหยัดไปได้เท่าไหร่</strong> — แผนเดิม 5 วัน 4 คืน ตกราว 28,000 บาท แผนใหม่นี้เหลือราว <strong>16,500 บาท ประหยัดไปราว 11,500 บาท</strong> โดยยังได้คืนส่งท้ายปีครบ<br><br>
-    <strong>เลือก Seamira ประหยัดกว่า City Beach เท่าไหร่</strong> — ค่าห้องต่างกันราว 400–600 บาท/คืน = <strong>800–1,200 บาทตลอดทริป</strong> บวกกับอาหารเช้าที่รวมมาแล้วอีก 2 เช้า (ถ้า City Beach ต้องซื้อเพิ่ม 3 คน × 2 เช้า × ~280 = ~1,700 บาท) รวมแล้วต่างกันได้ถึงราว <strong>2,000–2,900 บาท</strong> และห้องนี้นอนได้ 3 คนเลย ไม่ต้องจ่ายค่าเตียงเสริมอีก<br><br>
+    <strong>ทำไมค่าห้องถึงไม่มีค่าเตียงเสริม</strong> — ห้องที่จองเป็นห้อง 3 คนอยู่แล้ว (เตียงใหญ่ 1 + เตียงเล็ก 1) ไม่ต้องจ่ายเตียงเสริมคืนละ 500–800 บาทเหมือนจองห้องคู่แล้วเสริมเตียง และอาหารเช้ารวมมาแล้วทั้ง 2 เช้า ประหยัดไปอีกราว 1,700 บาท เทียบกับโรงแรมที่คิดอาหารเช้าแยก<br><br>
     <strong>ระวังค่าใช้จ่ายแฝง</strong> — โรงแรมบางแห่งบังคับซื้อ Gala Dinner คืนวันที่ 31 ธ.ค. สำหรับผู้เข้าพักทุกคนไม่ว่าจะไปกินหรือไม่ ต้องถามให้ชัดตอนจอง · บางที่กำหนดขั้นต่ำ 3 คืนช่วงปีใหม่ ซึ่งจะจอง 2 คืนไม่ได้เลย · ถามยอดสุทธิที่รวมภาษีและเซอร์วิสชาร์จแล้วเสมอ
   </div>
 </section>
@@ -952,15 +1081,15 @@ tr.hl-row td{background:var(--red-soft)}
     <h2>ข้อมูลมาจากไหน</h2>
   </div>
   <div class="narrow sources">
-    <p>ข้อมูลโรงแรม (ลิฟต์ อาหารเช้า เวลาเช็คอิน เบอร์โทร) เบอร์โทรร้านอาหาร และเวลาเปิดปิด อัปเดตเมื่อ 22 สิงหาคม 2569 · ข้อมูลที่เที่ยวและคาเฟ่รวบรวมเมื่อ 21 สิงหาคม 2569 — ก่อนไปควรเช็คเวลาเปิดปิดและราคาอีกครั้ง เพราะร้านเล็กๆ เปลี่ยนเวลาบ่อย และช่วงปีใหม่หลายที่ปรับเวลาพิเศษ</p>
+    <p>ภาพร้านอาหารและเมนูมาจากเว็บไซต์ทางการของแต่ละร้าน (แสน สุข สม, สุก สุข โภชนา, Cicada Market) ส่วนภาพร้านเจ๊กเปี๊ยะมาจาก Hua Hin Pocket Guide และไปด้วยกัน · ภาพโรงแรมมาจากหน้าโรงแรมบนเว็บจองที่พัก · ใช้ประกอบการวางแผนเดินทางเท่านั้น<br><br>ข้อมูลโรงแรม (ลิฟต์ อาหารเช้า เวลาเช็คอิน เบอร์โทร) เบอร์โทรร้านอาหาร และเวลาเปิดปิด อัปเดตเมื่อ 22 สิงหาคม 2569 · ข้อมูลที่เที่ยวและคาเฟ่รวบรวมเมื่อ 21 สิงหาคม 2569 — ก่อนไปควรเช็คเวลาเปิดปิดและราคาอีกครั้ง เพราะร้านเล็กๆ เปลี่ยนเวลาบ่อย และช่วงปีใหม่หลายที่ปรับเวลาพิเศษ</p>
     <p>
-      <a href="https://www.citybeachhuahin.com/">เว็บทางการ City Beach Resort — ที่อยู่ เบอร์โทร เวลาเช็คอิน</a><br>
-      <a href="https://city-beach-resort.hua-hinhotels.com/en/">City Beach Resort — สิ่งอำนวยความสะดวก ลิฟต์ อาหารเช้า</a><br>
       <a href="https://seamira-house-huahin.hua-hinhotels.com/en/">Seamira House Huahin — ลิฟต์ อาหารเช้า ที่อยู่ พิกัด</a><br>
-      <a href="https://us.trip.com/hotels/hua-hin-hotel-detail-709420/city-beach-resort/">City Beach Resort บน Trip.com — ลิฟต์และค่าอาหารเช้า</a><br>
       <a href="https://sansooksomseafood.com/">แสน สุข สม ซีฟู้ดหัวหิน — เว็บร้าน เวลาเปิด เบอร์โทร</a><br>
       <a href="https://sooksookpochana.com/">สุก สุข โภชนา หัวหิน — เว็บร้าน เวลาเปิด เบอร์โทร</a><br>
-      <a href="https://www.cicadamarket.com/">Cicada Market — วันเวลาเปิดและเบอร์โทร 099-669-7161</a><br>
+      <a href="https://www.cicadamarket.com/">Cicada Market — วันเวลาเปิด เบอร์โทร และภาพประกอบตลาด</a><br>
+      <a href="https://huahinpocketguide.com/jekpia/">เจ๊กเปี๊ยะ — Hua Hin Pocket Guide (ที่มาของภาพร้านและอาหาร)</a><br>
+      <a href="https://www.paiduaykan.com/jek-piek-huahin/">เจ๊กเปี๊ยะ ตำนานหัวหิน — ไปด้วยกัน (ที่มาของภาพร้าน)</a><br>
+      <a href="http://router.project-osrm.org/">OSRM — คำนวณเส้นทางและเวลาขับรถบนแผนที่</a><br>
       <a href="https://paikub.com/10-low-cost-hua-hin-hotels-review/">10 ที่พักหัวหินราคาถูก งบไม่เกิน 1500</a><br>
       <a href="https://www.chiangmaiexpert.com/budget-hotel-huahin/">15 ที่พักหัวหิน ราคาถูก ไม่เกิน 1000 (2026)</a><br>
       <a href="https://www.loligoresort.com/th/blog/restaurants-hua-hin-guide/">ร้านอาหารหัวหิน 10 ร้านแนะนำ 2026 — Loligo Resort</a><br>
@@ -988,57 +1117,95 @@ tr.hl-row td{background:var(--red-soft)}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-/* ---- สลับรูปในการ์ดโรงแรม ---- */
-document.querySelectorAll('.thumbs').forEach(function(box){
-  box.addEventListener('click', function(e){
-    var b = e.target.closest('.thumb');
-    if(!b) return;
-    var main = document.getElementById(b.dataset.target);
-    if(main) main.src = b.dataset.src;
-    box.querySelectorAll('.thumb').forEach(function(t){ t.classList.toggle('is-on', t === b); });
-  });
+/* ---- สลับรูปในแกลเลอรี ---- */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.thumbs .thumb, .biggal-strip .thumb');
+  if(!b) return;
+  var main = document.getElementById(b.dataset.target);
+  if(main) main.src = b.dataset.src;
+  if(b.dataset.cap){
+    var cap = document.getElementById(b.dataset.cap);
+    if(cap && b.dataset.text) cap.innerHTML = b.dataset.text;
+  }
+  b.parentNode.querySelectorAll('.thumb').forEach(function(t){ t.classList.toggle('is-on', t === b); });
 });
 
-/* ---- แผนที่โรงแรม ---- */
+/* ---- แผนที่เส้นทางจากโรงแรมไปแต่ละร้าน ---- */
 (function(){
   var el = document.getElementById('hotelmap');
   if(!el || typeof L === 'undefined') return;
 
-  var hotels = [
-    [1,'Seamira House ★ เลือกที่นี่','ห้อง 3 คน ชั้น 5 · มีลิฟต์ · อาหารเช้ารวม','1,800–2,600',12.557429,99.956649],
-    [2,'City Beach Resort (สำรอง)','กลางเมือง ถ.ดำเนินเกษม · มีลิฟต์','2,200–3,200',12.5689169,99.9584222]
-  ];
-  var spots = [
-    ['แสน สุข สม ซีฟู้ด — มื้อเย็น 30 ธ.ค.',12.5320,99.9700],
-    ['สถานีรถไฟหัวหิน — เช้า 31 ธ.ค.',12.5646241,99.9551707],
-    ['ร้านเจ๊กเปี๊ยะ — เที่ยง 31 ธ.ค.',12.5716557,99.9572422],
-    ['สุก สุข โภชนา — ดินเนอร์ส่งท้ายปี 31 ธ.ค.',12.5835460,99.9550263],
-    ['ตลาดซิเคด้า — เย็น 1 ม.ค.',12.5343519,99.9662124],
-    ['บ้านใกล้วัง — ตัวเลือกเที่ยง 1 ม.ค.',12.5817406,99.9557863],
-    ['ตลาดโต้รุ่งหัวหิน',12.5710176,99.9552465],
-    ['หาดหัวหิน',12.5555214,99.9639288],
-    ['บลูพอร์ต',12.5480201,99.9616412]
+  var HOTEL = [12.557429, 99.956649];
+
+  var routes = [
+    {k:'sansooksom',n:'แสน สุข สม ซีฟู้ด',w:'30 ธ.ค. · มื้อเย็น',c:'#D9534F',d:'4.7 กม. · 7 นาที',t:[12.53264,99.96958],g:[[12.55748, 99.95684], [12.55818, 99.95666], [12.5601, 99.95615], [12.56083, 99.95599], [12.56097, 99.95599], [12.56098, 99.95597], [12.561, 99.95596], [12.56103, 99.95595], [12.56106, 99.95597], [12.56107, 99.95599], [12.56107, 99.95602], [12.56105, 99.95605], [12.56114, 99.95622], [12.56125, 99.95647], [12.56172, 99.9582], [12.56224, 99.96002], [12.56228, 99.96022], [12.56121, 99.9604], [12.56104, 99.96043], [12.55993, 99.96065], [12.55952, 99.96072], [12.55904, 99.96081], [12.55802, 99.96099], [12.55752, 99.96108], [12.55683, 99.96121], [12.55636, 99.96131], [12.55532, 99.9615], [12.55433, 99.96168], [12.55317, 99.9619], [12.55243, 99.96206], [12.55184, 99.96217], [12.55007, 99.96248], [12.54927, 99.96264], [12.54804, 99.96287], [12.54724, 99.96302], [12.54656, 99.96315], [12.54566, 99.96334], [12.5451, 99.96345], [12.54405, 99.96363], [12.54289, 99.96385], [12.54128, 99.96415], [12.54086, 99.96427], [12.54056, 99.96433], [12.54012, 99.96438], [12.53964, 99.96445], [12.53908, 99.96458], [12.53782, 99.96483], [12.53736, 99.96493], [12.53701, 99.965], [12.53642, 99.96512], [12.5358, 99.96525], [12.53514, 99.96538], [12.53482, 99.96543], [12.53369, 99.96566], [12.53342, 99.96568], [12.53431, 99.96745], [12.53356, 99.96779], [12.53324, 99.96793], [12.53235, 99.9683], [12.53261, 99.96923], [12.53277, 99.96949]]},
+    {k:'jekpia',n:'ร้านเจ๊กเปี๊ยะ',w:'31 ธ.ค. · มื้อเที่ยง',c:'#E0A030',d:'2.4 กม. · 3 นาที',t:[12.57166,99.95724],g:[[12.55748, 99.95684], [12.55778, 99.95676], [12.55818, 99.95666], [12.55872, 99.95651], [12.5601, 99.95615], [12.56064, 99.95603], [12.56083, 99.95599], [12.56097, 99.95599], [12.56097, 99.95599], [12.56098, 99.95598], [12.56098, 99.95597], [12.56099, 99.95596], [12.561, 99.95596], [12.56102, 99.95595], [12.56103, 99.95595], [12.56105, 99.95596], [12.56106, 99.95597], [12.56107, 99.95598], [12.56107, 99.95599], [12.56107, 99.95601], [12.56107, 99.95602], [12.56106, 99.95604], [12.56105, 99.95605], [12.56112, 99.95619], [12.56114, 99.95622], [12.5612, 99.95634], [12.56125, 99.95647], [12.56149, 99.95736], [12.56172, 99.9582], [12.5619, 99.95885], [12.56224, 99.96002], [12.56225, 99.96008], [12.56331, 99.9599], [12.56375, 99.95981], [12.56393, 99.95976], [12.5641, 99.95971], [12.56416, 99.95969], [12.56447, 99.95958], [12.56465, 99.9595], [12.56476, 99.95945], [12.56512, 99.95927], [12.56577, 99.95892], [12.56613, 99.95872], [12.5668, 99.95837], [12.56773, 99.95785], [12.5681, 99.95765], [12.56823, 99.9576], [12.56833, 99.95758], [12.56849, 99.95755], [12.56896, 99.95747], [12.56921, 99.95744], [12.56961, 99.95737], [12.56979, 99.95733], [12.56996, 99.95729], [12.57012, 99.95723], [12.57033, 99.95713], [12.57056, 99.95701], [12.57074, 99.95691], [12.57149, 99.95651], [12.57183, 99.95633], [12.57225, 99.9561], [12.57257, 99.95592], [12.5727, 99.95585], [12.57301, 99.95569], [12.57306, 99.95579], [12.57273, 99.95597], [12.57231, 99.9562], [12.57154, 99.9566], [12.57172, 99.95715], [12.57165, 99.95716]]},
+    {k:'sooksook',n:'สุก สุข โภชนา',w:'31 ธ.ค. · ดินเนอร์ส่งท้ายปี',c:'#3E8E7E',d:'4.2 กม. · 5 นาที',t:[12.58372,99.95495],g:[[12.55748, 99.95684], [12.55818, 99.95666], [12.5601, 99.95615], [12.56083, 99.95599], [12.56097, 99.95599], [12.56098, 99.95597], [12.561, 99.95596], [12.56103, 99.95595], [12.56106, 99.95597], [12.56107, 99.95599], [12.56107, 99.95602], [12.56105, 99.95605], [12.56114, 99.95622], [12.56125, 99.95647], [12.56172, 99.9582], [12.56224, 99.96002], [12.56331, 99.9599], [12.56393, 99.95976], [12.56416, 99.95969], [12.56465, 99.9595], [12.56512, 99.95927], [12.56613, 99.95872], [12.56773, 99.95785], [12.56823, 99.9576], [12.56849, 99.95755], [12.56921, 99.95744], [12.56979, 99.95733], [12.57012, 99.95723], [12.57056, 99.95701], [12.57149, 99.95651], [12.57225, 99.9561], [12.5727, 99.95585], [12.57311, 99.95563], [12.57351, 99.95543], [12.57438, 99.95497], [12.57602, 99.95408], [12.57634, 99.9539], [12.57673, 99.95371], [12.57703, 99.95359], [12.57736, 99.9535], [12.57804, 99.95332], [12.57946, 99.95297], [12.58038, 99.95274], [12.58132, 99.95252], [12.58254, 99.95221], [12.58374, 99.95189], [12.58471, 99.95166], [12.58511, 99.95157], [12.58509, 99.95167], [12.58377, 99.952], [12.58321, 99.95214], [12.58341, 99.95377], [12.58373, 99.95495], [12.58373, 99.95495]]},
+    {k:'bluport',n:'บลูพอร์ต',w:'1 ม.ค. · พักช่วงบ่าย',c:'#7A6FB0',d:'1.4 กม. · 4 นาที',t:[12.54802,99.96164],g:[[12.55748, 99.95684], [12.55594, 99.95724], [12.5553, 99.95741], [12.55499, 99.95749], [12.55444, 99.95763], [12.55442, 99.95778], [12.55444, 99.95795], [12.55444, 99.95799], [12.55445, 99.95806], [12.55447, 99.9582], [12.55344, 99.95849], [12.5532, 99.95856], [12.55225, 99.9588], [12.55109, 99.95912], [12.54942, 99.95955], [12.54855, 99.95978], [12.54798, 99.95994], [12.54708, 99.96017], [12.54711, 99.96033], [12.54718, 99.96081], [12.5472, 99.96098], [12.54731, 99.96175]]},
+    {k:'cicada',n:'ตลาดซิเคด้า',w:'1 ม.ค. · เย็น',c:'#C25E9B',d:'4.1 กม. · 5 นาที',t:[12.53435,99.96621],g:[[12.55748, 99.95684], [12.55818, 99.95666], [12.5601, 99.95615], [12.56083, 99.95599], [12.56097, 99.95599], [12.56098, 99.95597], [12.561, 99.95596], [12.56103, 99.95595], [12.56106, 99.95597], [12.56107, 99.95599], [12.56107, 99.95602], [12.56105, 99.95605], [12.56114, 99.95622], [12.56125, 99.95647], [12.56172, 99.9582], [12.56224, 99.96002], [12.56228, 99.96022], [12.56121, 99.9604], [12.56104, 99.96043], [12.55993, 99.96065], [12.55952, 99.96072], [12.55904, 99.96081], [12.55802, 99.96099], [12.55752, 99.96108], [12.55683, 99.96121], [12.55636, 99.96131], [12.55532, 99.9615], [12.55433, 99.96168], [12.55317, 99.9619], [12.55243, 99.96206], [12.55184, 99.96217], [12.55007, 99.96248], [12.54927, 99.96264], [12.54804, 99.96287], [12.54724, 99.96302], [12.54656, 99.96315], [12.54566, 99.96334], [12.5451, 99.96345], [12.54405, 99.96363], [12.54289, 99.96385], [12.54128, 99.96415], [12.54086, 99.96427], [12.54056, 99.96433], [12.54012, 99.96438], [12.53964, 99.96445], [12.53908, 99.96458], [12.53782, 99.96483], [12.53736, 99.96493], [12.53701, 99.965], [12.53642, 99.96512], [12.5358, 99.96525], [12.53514, 99.96538], [12.53482, 99.96543], [12.53477, 99.96593], [12.53477, 99.96593]]},
+    {k:'station',n:'สถานีรถไฟหัวหิน',w:'31 ธ.ค. · เช้า',c:'#5B8DB8',d:'0.9 กม. · 2 นาที',t:[12.56462,99.95517],g:[[12.55748, 99.95684], [12.55778, 99.95676], [12.55818, 99.95666], [12.55872, 99.95651], [12.5601, 99.95615], [12.56064, 99.95603], [12.56083, 99.95599], [12.56097, 99.95599], [12.56097, 99.95599], [12.56098, 99.95598], [12.56098, 99.95597], [12.56099, 99.95596], [12.561, 99.95596], [12.56102, 99.95595], [12.56103, 99.95595], [12.56105, 99.95596], [12.56106, 99.95597], [12.56107, 99.95598], [12.56107, 99.95599], [12.56107, 99.95601], [12.56107, 99.95602], [12.56106, 99.95604], [12.56105, 99.95605], [12.56112, 99.95619], [12.56114, 99.95622], [12.5612, 99.95634], [12.56135, 99.95632], [12.56284, 99.95593], [12.56311, 99.95586], [12.56379, 99.95568], [12.5641, 99.9556], [12.56444, 99.95552], [12.56469, 99.95545]]}
   ];
 
-  var map = L.map(el, {scrollWheelZoom:false}).setView([12.575,99.960], 12);
+  var map = L.map(el, {scrollWheelZoom:false}).setView(HOTEL, 13);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; ผู้ร่วมสร้าง <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
 
-  var allBounds = [];
-  spots.forEach(function(s){
-    allBounds.push([s[1],s[2]]);
-    L.marker([s[1],s[2]], {icon: L.divIcon({className:'', html:'<div class="pin pin-spot"></div>', iconSize:[18,18], iconAnchor:[9,9]})})
-     .addTo(map).bindPopup('<b>'+s[0]+'</b><br>จุดหมายในแผนเที่ยว');
+  L.marker(HOTEL, {icon: L.divIcon({className:'', html:'<div class="pin pin-home">H</div>', iconSize:[27,27], iconAnchor:[13,13]})})
+   .addTo(map).bindPopup('<b>Seamira House</b><br>ห้อง 3 คน ชั้น 5 · จุดเริ่มต้นทุกเส้นทาง');
+
+  var all = [HOTEL], lines = {}, casings = {}, marks = {};
+  routes.forEach(function(r){
+    all.push(r.t);
+    casings[r.k] = L.polyline(r.g, {color:'#FFFFFF', weight:9, opacity:.55, lineCap:'round', lineJoin:'round'}).addTo(map);
+    lines[r.k] = L.polyline(r.g, {color:r.c, weight:5, opacity:.9, lineCap:'round', lineJoin:'round'}).addTo(map);
+    marks[r.k] = L.marker(r.t, {icon: L.divIcon({className:'', html:'<div class="pin pin-spot" style="background:'+r.c+'"></div>', iconSize:[18,18], iconAnchor:[9,9]})})
+      .addTo(map).bindPopup('<b>'+r.n+'</b><br>'+r.w+'<br><span class="price">'+r.d+'</span>');
   });
-  hotels.forEach(function(h){
-    allBounds.push([h[4],h[5]]);
-    L.marker([h[4],h[5]], {icon: L.divIcon({className:'', html:'<div class="pin">'+h[0]+'</div>', iconSize:[27,27], iconAnchor:[13,13]})})
-     .addTo(map)
-     .bindPopup('<b>'+h[1]+'</b><br>'+h[2]+'<br><span class="price">ปีใหม่ ~'+h[3]+' บาท/คืน</span>');
+
+  var box = document.getElementById('routebtns');
+  function mkbtn(key, label, color){
+    var b = document.createElement('button');
+    b.type='button'; b.className='rbtn'; b.dataset.route=key;
+    b.innerHTML = (color ? '<i style="background:'+color+'"></i>' : '') + label;
+    box.appendChild(b); return b;
+  }
+  var btnAll = mkbtn('all','ทั้งหมด','');
+  routes.forEach(function(r){ mkbtn(r.k, r.n, r.c); });
+
+  function show(key){
+    box.querySelectorAll('.rbtn').forEach(function(b){ b.classList.toggle('is-on', b.dataset.route===key); });
+    if(key==='all'){
+      routes.forEach(function(r){
+        lines[r.k].setStyle({opacity:.9, weight:5});
+        casings[r.k].setStyle({opacity:.55, weight:9});
+      });
+      map.fitBounds(all, {padding:[36,36]});
+      return;
+    }
+    routes.forEach(function(r){
+      var on = r.k===key;
+      lines[r.k].setStyle({opacity: on ? 1 : .12, weight: on ? 7 : 3});
+      casings[r.k].setStyle({opacity: on ? .7 : 0, weight: on ? 12 : 0});
+      if(on) lines[r.k].bringToFront();
+    });
+    var r = routes.filter(function(x){ return x.k===key; })[0];
+    if(r){ map.fitBounds(lines[key].getBounds(), {padding:[46,46]}); marks[key].openPopup(); }
+  }
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('.rbtn'); if(b) show(b.dataset.route);
   });
-  map.fitBounds(allBounds, {padding:[34,34]});
+  show('all');
+
+  /* ปุ่ม "ดูเส้นทางบนแผนที่" ในการ์ดร้าน */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.routelink'); if(!a) return;
+    e.preventDefault();
+    document.getElementById('route').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){ map.invalidateSize(); show(a.dataset.route); }, 450);
+  });
+
   map.on('click', function(){ map.scrollWheelZoom.enable(); });
   map.on('mouseout', function(){ map.scrollWheelZoom.disable(); });
 })();
